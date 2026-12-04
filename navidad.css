@@ -287,7 +287,7 @@ html.nv .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.65}
 .nv-pal{position:absolute;z-index:6;margin:0;pointer-events:none;top:clamp(20px,3.4vw,58px);width:clamp(130px,13vw,200px)}
 .nv-pal.pr{right:calc(max(0px,(100% - 1240px)/2) + clamp(8px,2vw,28px))}
 .nv-pal.pl{left:calc(max(0px,(100% - 1240px)/2) + clamp(8px,2vw,28px))}
-.nv-pal img,.nv-pal video{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.nv-pal img,.nv-pal video{display:block;width:100%;height:auto}
 @media (max-width:640px){.nv-pal{top:4px;width:clamp(70px,19vw,108px)}.nv-pal.pr{right:4px}.nv-pal.pl{left:4px}}
 
 
@@ -337,3 +337,9 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
   .nv-reel-p{margin-inline:auto}
 }
 @media (prefers-reduced-motion:reduce){.nv-reel-frame{transition:none}}
+
+/* personajes fijos completos (muñeco y Papá Noel): balanceo suave */
+.nv-pal.p-muneco{width:clamp(160px,16vw,240px)}.nv-pal.p-papa-noel{width:clamp(170px,17vw,250px)}
+.nv-pal.is-still img{transform-origin:50% 100%;animation:nvBob 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nv-pal.p-muneco{width:clamp(160px,16vw,240px)}.nv-pal.p-papa-noel{width:clamp(170px,17vw,250px)}
+.nv-pal.is-still img{animation:none}}
