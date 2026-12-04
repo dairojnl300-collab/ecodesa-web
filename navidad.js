@@ -140,16 +140,30 @@
   }
   /* coche de caballos de Cartagena, adornado para la Navidad */
   function carriage(x) {
-    var horse = '<g transform="translate(-118 0)"><g class="nv-walk">' +
-      '<g class="nv-hleg"><path d="M-30 -40 L-32 -2 M-22 -40 L-20 -2" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M-30 -40 L-32 -2 M-22 -40 L-20 -2" stroke="#f2ede4" stroke-width="4" stroke-linecap="round"/></g>' +
-      '<g class="nv-hleg nv-hleg2"><path d="M18 -40 L20 -2 M26 -40 L24 -2" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M18 -40 L20 -2 M26 -40 L24 -2" stroke="#f2ede4" stroke-width="4" stroke-linecap="round"/></g>' +
-      '<path d="M-40 -46 Q-42 -70 -10 -70 L22 -70 Q40 -70 38 -46 Q0 -36 -40 -46Z" fill="#f2ede4"' + st(2.4) + "/>" +
-      '<path d="M-36 -64 Q-56 -82 -58 -104 L-48 -112 Q-34 -108 -30 -92 Q-24 -78 -22 -68Z" fill="#f2ede4"' + st(2.4) + "/>" +
-      '<path d="M-58 -104 L-74 -94 Q-78 -88 -70 -86 L-54 -90" fill="#f2ede4"' + st(2.2) + '/><circle cx="-56" cy="-102" r="1.8" fill="' + INK + '"/><path d="M-50 -112 l-2 -9 l7 6" fill="#f2ede4"' + st(1.8) + "/>" +
-      '<path d="M-46 -110 Q-36 -100 -30 -82 Q-26 -74 -22 -70" fill="none" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/>' +
-      '<path d="M38 -60 Q52 -58 54 -38" fill="none" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>' +
-      '<path d="M-60 -92 Q-40 -84 -22 -78" fill="none" stroke="' + R + '" stroke-width="3"/><circle cx="-41" cy="-85" r="4" fill="' + GO + '"' + st(1.2) + '/>' +
-      '<path d="M-30 -62 Q0 -52 30 -62" fill="none" stroke="' + R + '" stroke-width="4"/><circle class="nv-bulb" style="--bc:' + GL + '" cx="-14" cy="-58" r="2.4"/><circle class="nv-bulb" style="--bc:' + R + ';animation-delay:-.6s" cx="0" cy="-56" r="2.4"/><circle class="nv-bulb" style="--bc:' + GL + ';animation-delay:-1.1s" cx="14" cy="-58" r="2.4"/>' +
+    /* caballo al trote: patas en pares diagonales, rodilla y casco, cabeza que cabecea y cola que se mece */
+    var leg = function (x, cls, dl, back) {
+      var kx = back ? -5 : 4, c = "#efe8dc";
+      var up = "M" + x + " -50 L" + (x + kx) + " -24", lo = "M" + (x + kx) + " -24 L" + (x + kx * 0.4) + " -9 L" + (x + 2) + " -5";
+      return '<g class="nv-hl ' + cls + '" style="animation-delay:' + dl + 's">' +
+        '<path d="' + up + '" stroke="' + INK + '" stroke-width="14" stroke-linecap="round"/><path d="' + up + '" stroke="' + c + '" stroke-width="10.5" stroke-linecap="round"/>' +
+        '<path d="' + lo + '" fill="none" stroke="' + INK + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="' + lo + '" fill="none" stroke="' + c + '" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M' + (x - 4) + " -6 h11 l1.5 6 h-14Z" + '" fill="#3a2a1c"' + st(1.4) + "/></g>";
+    };
+    var horse = '<g transform="translate(-118 0)"><g class="nv-trot">' +
+      leg(-26, "nv-hlb", -0.3, false) + leg(30, "nv-hlb", -0.3, true) +
+      '<path class="nv-tail" d="M44 -70 Q64 -66 62 -40 Q58 -26 52 -20 Q54 -40 44 -56Z" fill="#8a6a4a"' + st(2) + "/>" +
+      '<path d="M-46 -50 Q-50 -80 -12 -80 L26 -80 Q48 -80 46 -54 Q44 -38 26 -40 Q0 -36 -22 -40 Q-44 -38 -46 -50Z" fill="#f2ede4"' + st(2.4) + '/><path d="M-40 -50 Q-38 -42 -26 -42" fill="none" stroke="#d8cfc0" stroke-width="3" stroke-linecap="round"/><path d="M30 -76 Q42 -70 42 -56" fill="none" stroke="#d8cfc0" stroke-width="3" stroke-linecap="round"/><path d="M-20 -46 Q0 -42 20 -46" fill="none" stroke="#d8cfc0" stroke-width="3" stroke-linecap="round"/>' +
+      '<g class="nv-nod"><path d="M-44 -62 Q-58 -86 -58 -108 L-44 -116 Q-30 -110 -26 -94 Q-20 -80 -14 -76Z" fill="#f2ede4"' + st(2.4) + "/>" +
+      '<path d="M-46 -116 Q-32 -116 -28 -100 Q-24 -88 -14 -80 Q-22 -86 -30 -94 Q-34 -104 -42 -108" fill="#8a6a4a"' + st(1.6) + "/>" +
+      '<path d="M-56 -106 Q-70 -100 -76 -90 Q-78 -84 -70 -83 Q-62 -84 -52 -92" fill="#f2ede4"' + st(2.2) + '/><circle cx="-73" cy="-87" r="1.3" fill="' + INK + '"/><circle cx="-54" cy="-103" r="2" fill="' + INK + '"/><circle cx="-53.4" cy="-103.6" r=".6" fill="#fff"/>' +
+      '<path d="M-48 -114 l-1 -10 l7 7Z" fill="#f2ede4"' + st(1.8) + '/><path d="M-46 -112 Q-34 -106 -30 -92 Q-26 -80 -22 -72" fill="none" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M-58 -98 Q-50 -94 -46 -100 M-66 -90 L-48 -96" fill="none" stroke="' + R + '" stroke-width="2.4" stroke-linecap="round"/><circle cx="-48" cy="-97" r="3" fill="' + GO + '"' + st(1) + '/>' +
+      '<path d="M-60 -94 Q-40 -86 -24 -80" fill="none" stroke="' + R + '" stroke-width="3"/></g>' +
+      '<path d="M-30 -64 Q0 -54 30 -64" fill="none" stroke="' + R + '" stroke-width="4"/><circle class="nv-bulb" style="--bc:' + GL + '" cx="-14" cy="-60" r="2.4"/><circle class="nv-bulb" style="--bc:' + R + ';animation-delay:-.6s" cx="0" cy="-58" r="2.4"/><circle class="nv-bulb" style="--bc:' + GL + ';animation-delay:-1.1s" cx="14" cy="-60" r="2.4"/>' +
+      '<path d="M36 -56 Q56 -54 66 -52" fill="none" stroke="#6b4a2a" stroke-width="3"/>' +
+      leg(-36, "nv-hla", 0, false) + leg(20, "nv-hla", 0, true) +
+      '<path d="M-40 -78 Q-30 -60 -38 -46" fill="none" stroke="#5a3a1c" stroke-width="7" stroke-linecap="round"/><path d="M-40 -78 Q-30 -60 -38 -46" fill="none" stroke="' + GO + '" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 4"/>' +
+      '<path d="M-36 -58 L60 -54 L120 -52" fill="none" stroke="#5a3a1c" stroke-width="4" stroke-linecap="round"/>' +
       "</g></g>";
     var wheel = function (cx, r) { return '<g transform="translate(' + cx + " -" + r + ')"><g class="nv-wheel"><circle r="' + r + '" fill="none"' + st(4) + '/><circle r="' + (r - 1) + '" fill="none" stroke="' + GO + '" stroke-width="2"/>' +
       [0, 30, 60, 90, 120, 150].map(function (a) { return '<path d="M0 0 L' + f1(r * Math.cos(a * Math.PI / 180)) + " " + f1(r * Math.sin(a * Math.PI / 180)) + " M0 0 L" + f1(-r * Math.cos(a * Math.PI / 180)) + " " + f1(-r * Math.sin(a * Math.PI / 180)) + '" stroke="' + INK + '" stroke-width="1.8"/>'; }).join("") +
@@ -169,12 +183,11 @@
       /* pescante con el cochero de sombrero vueltiao */
       '<path d="M-66 -62 H-40 V-40 H-60Z" fill="' + DR + '"' + st(2.2) + "/>" +
       '<g transform="translate(-52 -50) scale(.78)">' + sit(person({ sk: SK[2], shirt: "#ffffff", pants: "#2b2f3a", hair: "short", hat: "vueltiao", armL: arm("M-12 -78 Q-28 -66 -40 -62", SK[2], "", 0, "#ffffff"), armR: arm("M12 -78 Q-6 -66 -30 -64", SK[2], "", 0, "#ffffff") })) + "</g>" +
-      '<path d="M-82 -100 Q-74 -86 -66 -96" fill="none" stroke="#6b4a2a" stroke-width="2"/>' +
-      '<path d="M-84 -94 Q-100 -90 -112 -96" fill="none" stroke="#6b4a2a" stroke-width="2"/>' +
-      '<path d="M-60 -48 L-96 -56" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M-74 -74 H-42 V-40 H-68Z" fill="' + DR + '"' + st(2.2) + '/><path d="M-72 -62 H-44 M-71 -50 H-44" stroke="' + GO + '" stroke-width="2"/>' +
+      '<path d="M-82 -114 Q-110 -104 -160 -100" fill="none" stroke="#6b4a2a" stroke-width="2"/>' +
       '<g transform="translate(70 -98)"><path d="M0 0 V14" stroke="' + INK + '" stroke-width="2.4"/><rect x="-5" y="-12" width="10" height="13" rx="2" fill="' + GL + '"' + st(1.8) + '/><circle class="nv-glowc" r="12" cy="-5" fill="rgba(255,214,120,.45)"/></g>' +
       "</g>";
-    return '<g transform="translate(' + x + ' 0)"><ellipse cx="-30" cy="2" rx="120" ry="6" fill="' + INK + '" opacity=".25"/>' + horse + body + wheel(-30, 18) + wheel(44, 26) + "</g>";
+    return '<g transform="translate(' + x + ' 0)"><g class="nv-coach" transform="scale(-1 1)"><ellipse cx="-30" cy="2" rx="120" ry="6" fill="' + INK + '" opacity=".25"/>' + horse + body + wheel(-30, 18) + wheel(44, 26) + "</g></g>";
   }
 
   /* ---------- escena: Puerta del Reloj y Plaza de los Coches en Navidad ---------- */

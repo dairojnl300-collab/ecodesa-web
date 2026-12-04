@@ -122,8 +122,17 @@ html.nv .nv-sec{position:relative;overflow:hidden;color:var(--nv-fg);isolation:i
 .nv-leg{transform-origin:50% 0;animation:nvLeg .96s ease-in-out infinite alternate}
 .nv-leg2{animation-direction:alternate-reverse}
 @keyframes nvLeg{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
-.nv-hleg{transform-origin:50% 0;animation:nvLeg .7s ease-in-out infinite alternate}
-.nv-hleg2{animation-direction:alternate-reverse}
+.nv-hl{transform-origin:50% 0;animation:nvTrot .5s cubic-bezier(.45,0,.55,1) infinite alternate}
+.nv-hlb{animation-direction:alternate-reverse}
+@keyframes nvTrot{0%{transform:rotate(-20deg)}50%{transform:rotate(4deg) translateY(-3px)}100%{transform:rotate(20deg)}}
+.nv-trot{animation:nvTrotB .25s ease-in-out infinite alternate}
+@keyframes nvTrotB{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.nv-nod{transform-origin:100% 100%;animation:nvNod .5s ease-in-out infinite alternate}
+@keyframes nvNod{from{transform:rotate(-4deg)}to{transform:rotate(3deg)}}
+.nv-tail{transform-origin:0% 0%;animation:nvTail 1s ease-in-out infinite alternate}
+@keyframes nvTail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.nv-scene .nv-coach{transform-box:view-box}
+.nv-coach .nv-wheel{animation-direction:reverse}
 .nv-shd{transform-origin:50% 50%;animation:nvShd .48s ease-in-out infinite alternate}
 @keyframes nvShd{from{transform:scaleX(1);opacity:.28}to{transform:scaleX(.82);opacity:.16}}
 .nv-swing{transform-origin:0% 0%;animation:nvSwing .96s ease-in-out infinite alternate}
