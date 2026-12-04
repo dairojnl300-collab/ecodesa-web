@@ -68,7 +68,7 @@ html.nv p.nv-pill{display:inline-flex!important}
 
 /* ---------- sección ---------- */
 html.nv .nv-sec{position:relative;overflow:hidden;color:var(--nv-fg);isolation:isolate;
-  padding-top:clamp(110px,10vw,140px);padding-bottom:clamp(340px,33vw,470px);
+  padding-top:clamp(110px,10vw,140px);padding-bottom:clamp(300px,31vw,760px);
   background:radial-gradient(900px 520px at 50% 18%,rgba(255,120,120,.28),transparent 70%),linear-gradient(180deg,var(--nv-bg-top) 0%,var(--nv-bg-mid) 46%,var(--nv-sky1) 78%)}
 /* copos de nieve como trama de fondo */
 .nv-sec::before,html.nv .lbg::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:#ffe9c2;
@@ -81,6 +81,7 @@ html.nv .nv-sec{position:relative;overflow:hidden;color:var(--nv-fg);isolation:i
   background:repeating-conic-gradient(rgba(255,224,138,.12) 0 6deg,transparent 6deg 16deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 100%);mask:radial-gradient(closest-side,#000 20%,transparent 100%);
   animation:nvSpin 120s linear infinite}
 @keyframes nvSpin{to{rotate:360deg}}
+@keyframes nvPan{from{translate:calc(50vw - 29.4%) 0}to{translate:calc(100vw - 100%) 0}}
 
 .nv-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:var(--nv-g);color:#fff6e6;border:2px solid var(--nv-go);
   box-shadow:3px 3px 0 var(--nv-shadow);font:400 15px/1 var(--nv-fh);letter-spacing:.05em;text-transform:uppercase;transform:rotate(-1.5deg)}
@@ -110,7 +111,7 @@ html.nv .nv-sec{position:relative;overflow:hidden;color:var(--nv-fg);isolation:i
 .nv-wish{margin:18px 0 0;text-align:center;font:400 clamp(24px,2.6vw,32px)/1.1 var(--nv-fs);color:var(--nv-gl)}
 
 /* ---------- escena: Puerta del Reloj y Plaza de los Coches ---------- */
-.nv-scene{position:absolute;left:0;right:0;bottom:0;height:clamp(320px,31vw,470px);z-index:1}
+.nv-scene{position:absolute;left:0;right:0;bottom:0;height:clamp(260px,29.4vw,720px);z-index:1}
 .nv-scene svg{display:block;width:100%;height:100%;overflow:hidden}
 .nv-scene [class]{transform-box:fill-box}
 .nv-scene .nv-orn{transform-box:view-box}
@@ -197,7 +198,7 @@ html.nv .foot{position:relative}
   .nv-card:nth-child(n){transform:none}
   .nv-sec{padding-bottom:clamp(300px,80vw,360px)}
   .nv-scene{height:clamp(280px,74vw,340px)}
-  .nv-scene svg{position:absolute;bottom:0;left:50%;height:100%;width:auto;aspect-ratio:1600/470;translate:-45% 0}
+  .nv-scene svg{position:absolute;bottom:0;left:0;height:100%;width:auto;aspect-ratio:1600/470;translate:calc(50vw - 29.4%) 0;animation:nvPan 48s ease-in-out infinite alternate}
 }
 @media (max-width:480px){.nv-pill{font-size:12.5px}.nv-tag{font-size:13px}}
 @media (prefers-reduced-motion:reduce){
@@ -246,7 +247,6 @@ html.nv .nv-wide{display:block!important}
 html.nv main .sec:not(.nv-sec) h2,html.nv main .sec:not(.nv-sec) h3{font-family:var(--nv-fh);font-weight:400;letter-spacing:.005em}
 html.nv:not([data-theme=dark]){--bg:#fff7ee;--card:#ffffff;--line:rgba(143,15,26,.14);--chip:rgba(255,255,255,.7);--gd:#0e5a2c;--ink:#1c0d0a;--ink2:#4a2320}
 html.nv[data-theme=dark]{--bg:#0f0a14;--card:#1c1220;--line:rgba(246,196,69,.16);--chip:rgba(246,196,69,.1);--gd:#f6c445;--ink:#fff1e2;--ink2:#e8d0c0;--dark:#150c18}
-html.nv:not([data-theme=dark]) .digital,html.nv:not([data-theme=dark]) .contacto{background:#fdeee0}
 html.nv:not([data-theme=dark]) .foot{background:#8f0f1a;color:#fff6e6}
 html.nv[data-theme=dark] .foot{background:#0a060d}
 html.nv:not([data-theme=dark]) .nav.is-solid{background:rgba(255,247,238,.94)}
@@ -263,3 +263,21 @@ html.nv .lbg{position:relative;isolation:isolate}
 html.nv .lbg::before{opacity:.08;background:var(--nv-r)}
 html.nv:not([data-theme=dark]) .lfoot{background:#8f0f1a;color:#fff6e6}
 html.nv:not([data-theme=dark]) .lfoot a,html.nv:not([data-theme=dark]) .lfoot .linkbtn{color:#ffe08a}
+
+
+/* ===== rojo navideño en toda la página: marco rojo con nieve y contenido en panel ===== */
+html.nv{--nv-pg1:#b3131f;--nv-pg2:#8f0f1a}
+html.nv[data-theme=dark]{--nv-pg1:#4a0d17;--nv-pg2:#2a0810}
+html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec){
+  background:radial-gradient(900px 480px at 50% 0%,rgba(255,120,120,.22),transparent 70%),linear-gradient(180deg,var(--nv-pg1),var(--nv-pg2))!important;color:var(--ink)}
+html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec):not(.digital)>.wrap{
+  position:relative;z-index:3;background:var(--bg);color:var(--ink);border:3px solid var(--nv-ink);border-radius:30px;
+  box-shadow:6px 8px 0 rgba(0,0,0,.28);padding:clamp(26px,3.4vw,52px) clamp(18px,3vw,46px)}
+html.nv[data-theme=dark] main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec):not(.digital)>.wrap{background:#1c1220;border-color:var(--nv-go);box-shadow:6px 8px 0 rgba(0,0,0,.5)}
+html.nv:not([data-theme=dark]) main .contacto>.wrap{background:#fdeee0}
+html.nv .nv-tex{background:#ffe9c2;opacity:.10}
+html.nv .nv-wide .nv-sf{color:#fff6e6;opacity:.5}
+html.nv .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.65}
+@media (max-width:640px){
+  html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec):not(.digital)>.wrap{width:calc(100% - 20px);padding:22px 14px;border-radius:22px;box-shadow:4px 6px 0 rgba(0,0,0,.28)}
+}
