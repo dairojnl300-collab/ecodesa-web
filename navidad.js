@@ -474,8 +474,8 @@
   /* ---------- personajes de Navidad: uno por sección, junto al título ---------- */
   /* ---------- personajes animados: uno por sección, junto al título ---------- */
   var PALS = [
-    ["#sectores", "duende", "r", 280, 498], ["#servicios", "reno", "r", 280, 498], ["#campo", "muneco", "r", 280, 496],
-    ["#proceso", "papa-noel", "r", 280, 498], [".sec.video", "papa-noel", "l", 280, 498]
+    ["#sectores", "duende", "r", 280, 498], ["#servicios", "reno", "r", 280, 498], ["#campo", "muneco", "r", 360, 409, 1],
+    [".sec.video", "papa-noel", "l", 360, 416, 1]
   ];
   var UA = navigator.userAgent, REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* WebM con transparencia: Chrome, Edge, Firefox y Android. Safari/iOS muestran la imagen fija. */
@@ -490,7 +490,8 @@
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1], dim = ' width="' + b[3] + '" height="' + b[4] + '"';
-      if (ALPHA) {
+      if (b[5]) { f.className += " is-still"; f.innerHTML = '<img src="' + src + '-full.webp" alt=""' + dim + ' loading="lazy" decoding="async">'; }
+      else if (ALPHA) {
         f.innerHTML = '<video muted loop playsinline preload="none" disablepictureinpicture' + dim + ' poster="' + src + '-0.webp"><source src="' + src + '.webm" type="video/webm"></video>';
         watch(f.firstChild);
       } else f.innerHTML = '<img src="' + src + '-0.webp" alt=""' + dim + ' loading="lazy" decoding="async">';
