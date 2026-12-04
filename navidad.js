@@ -460,14 +460,14 @@
       if (s.querySelector(":scope > .nv-wide")) return;
       var L = document.createElement("div"); L.className = "nv-wide nv-only"; L.setAttribute("aria-hidden", "true");
       var isFoot = s.classList.contains("foot"), d = DECO[i % DECO.length], hg = HANG[i % HANG.length];
-      var html = '<i class="nv-tex"></i>';
+      var html = '<i class="nv-tex"></i><i class="nv-glow nv-glow-w"></i>';
       if (!isFoot) html += '<span class="nv-hang ' + (i % 2 ? "hl" : "hr") + '" style="animation-delay:' + (-i * 0.7) + 's">' + hanger(hg[0], hg[1]) + "</span>";
       html += '<span class="nv-obj ' + d[0] + " " + (i % 2 ? "or" : "ol") + '" style="animation-delay:' + (-i * 0.5) + 's">' + d[1]() + "</span>";
       L.innerHTML = html;
       s.classList.add("nv-host");
       s.insertBefore(L, s.firstChild);
       if (!isFoot) placeSwag(L, { swags: 3, sag: 14, th: 7, ornR: 5, sagm: 8 });
-      snow(L, isFoot ? 8 : 10);
+      snow(L, isFoot ? 20 : 34);
       if (io) io.observe(L); else L.classList.add("nv-run");
     });
   }
@@ -560,6 +560,8 @@
     var heroL = document.getElementById("nvHero");
     if (heroL) { heroSwag(heroL); snow(heroL, 22); }
     Array.prototype.forEach.call(document.querySelectorAll(".nv-star[data-nv]"), function (p) { p.innerHTML = badge(); });
+    /* nieve fija sobre toda la página (mismo efecto que la portada) */
+    if (!document.getElementById("nvSnowAll")) { var fx = document.createElement("div"); fx.id = "nvSnowAll"; fx.className = "nv-snowall nv-only"; fx.setAttribute("aria-hidden", "true"); document.body.appendChild(fx); snow(fx, window.innerWidth < 700 ? 34 : 64); }
     var art = document.getElementById("nvArt");
     if (art) {
       art.insertAdjacentHTML("beforeend", '<i class="nv-glow"></i><div class="nv-scene">' + scene() + "</div>");
