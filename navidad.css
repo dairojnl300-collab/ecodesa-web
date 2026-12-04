@@ -276,16 +276,16 @@ html.nv{--nv-pg1:#b3131f;--nv-pg2:#8f0f1a}
 html.nv[data-theme=dark]{--nv-pg1:#4a0d17;--nv-pg2:#2a0810}
 html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec){
   background:radial-gradient(900px 480px at 50% 0%,rgba(255,120,120,.22),transparent 70%),linear-gradient(180deg,var(--nv-pg1),var(--nv-pg2))!important;color:var(--ink)}
-html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec):not(.digital)>.wrap{
+html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec)>.wrap{
   position:relative;z-index:3;background:var(--bg);color:var(--ink);border:3px solid var(--nv-ink);border-radius:30px;
   box-shadow:6px 8px 0 rgba(0,0,0,.28);padding:clamp(26px,3.4vw,52px) clamp(18px,3vw,46px)}
-html.nv[data-theme=dark] main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec):not(.digital)>.wrap{background:#1c1220;border-color:var(--nv-go);box-shadow:6px 8px 0 rgba(0,0,0,.5)}
+html.nv[data-theme=dark] main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec)>.wrap{background:#1c1220;border-color:var(--nv-go);box-shadow:6px 8px 0 rgba(0,0,0,.5)}
 html.nv:not([data-theme=dark]) main .contacto>.wrap{background:#fdeee0}
 html.nv .nv-tex{background:#ffe9c2;opacity:.10}
 html.nv .nv-wide .nv-sf{color:#fff6e6;opacity:.5}
 html.nv .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.65}
 @media (max-width:640px){
-  html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec):not(.digital)>.wrap{width:calc(100% - 20px);padding:22px 14px;border-radius:22px;box-shadow:4px 6px 0 rgba(0,0,0,.28)}
+  html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec)>.wrap{width:calc(100% - 20px);padding:22px 14px;border-radius:22px;box-shadow:4px 6px 0 rgba(0,0,0,.28)}
 }
 
 
@@ -355,5 +355,5 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
 
 .nv-snowall{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
 .nv-snowall .nv-snow{z-index:auto}
-.nv-snowall .nv-sf{opacity:.9;filter:drop-shadow(0 0 2px rgba(150,15,30,.6))}
+.nv-snowall .nv-sf{opacity:.72;filter:drop-shadow(0 0 2px rgba(150,15,30,.6))}
 .nv-snowall .nv-sf.g{filter:drop-shadow(0 0 2px rgba(120,70,0,.5))}

@@ -467,7 +467,7 @@
       s.classList.add("nv-host");
       s.insertBefore(L, s.firstChild);
       if (!isFoot) placeSwag(L, { swags: 3, sag: 14, th: 7, ornR: 5, sagm: 8 });
-      snow(L, isFoot ? 14 : 24);
+      snow(L, isFoot ? 20 : 34);
       if (io) io.observe(L); else L.classList.add("nv-run");
     });
   }
@@ -561,7 +561,7 @@
     if (heroL) { heroSwag(heroL); snow(heroL, 22); }
     Array.prototype.forEach.call(document.querySelectorAll(".nv-star[data-nv]"), function (p) { p.innerHTML = badge(); });
     /* nieve fija sobre toda la página (mismo efecto que la portada) */
-    if (!document.getElementById("nvSnowAll")) { var fx = document.createElement("div"); fx.id = "nvSnowAll"; fx.className = "nv-snowall nv-only"; fx.setAttribute("aria-hidden", "true"); document.body.appendChild(fx); snow(fx, window.innerWidth < 700 ? 16 : 30); }
+    if (!document.getElementById("nvSnowAll")) { var fx = document.createElement("div"); fx.id = "nvSnowAll"; fx.className = "nv-snowall nv-only"; fx.setAttribute("aria-hidden", "true"); document.body.appendChild(fx); snow(fx, window.innerWidth < 700 ? 34 : 64); }
     var art = document.getElementById("nvArt");
     if (art) {
       art.insertAdjacentHTML("beforeend", '<i class="nv-glow"></i><div class="nv-scene">' + scene() + "</div>");
