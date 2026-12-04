@@ -526,14 +526,22 @@
   function loaded(v) { return v._ld; }
   function startLoad(v) {
     if (v._ld) return; v._ld = 1; act++; var done = false;
+    var so = v.querySelector("source"); if (so && v._src && !so.getAttribute("src")) so.setAttribute("src", v._src);
     function fin() { if (done) return; done = true; act--; pump(); }
     v.preload = "auto"; v.load();
     v.addEventListener("canplaythrough", fin, { once: true }); v.addEventListener("error", fin, { once: true });
     setTimeout(fin, 9000);
   }
+  /* móvil: el video que queda lejos se descarga por completo para liberar memoria (iPhone recarga la pestaña si se llena) */
+  function unload(v) {
+    if (!v._ld) return; v.pause(); clearTimeout(v._wd);
+    var c = v._fb; stopFb(v); if (c) { c.img.onload = null; c.img.src = ""; c.cv.width = 0; }
+    var so = v.querySelector("source"); if (so && so.getAttribute("src")) { v._src = so.getAttribute("src"); so.removeAttribute("src"); }
+    v.removeAttribute("src"); try { v.load(); } catch (e) {} v._ld = 0;
+  }
   function pump() { while (act < 2 && Q.length) { var v = Q.shift(); if (!v._ld) startLoad(v); } }
   function prefetchAll() {
-    if (SAVE) return;
+    if (SAVE || SMALL) return;
     var y = window.scrollY || 0;
     Q = vis.filter(function (v) { return !v._ld; }).sort(function (a, b) {
       return Math.abs(a.getBoundingClientRect().top + y - y) - Math.abs(b.getBoundingClientRect().top + y - y);
@@ -542,7 +550,7 @@
   }
   /* las imágenes perezosas también se bajan en segundo plano, para que al hacer scroll ya estén listas */
   function warmImages() {
-    if (SAVE) return;
+    if (SAVE || SMALL) return;
     var imgs = Array.prototype.slice.call(document.querySelectorAll('img[loading="lazy"]')), i = 0;
     (function step() {
       for (var n = 0; n < 3 && i < imgs.length; n++, i++) imgs[i].loading = "eager";
@@ -556,12 +564,15 @@
   }, { rootMargin: "200px 0px", threshold: [0, .3] }) : null;
   var near = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { var v = e.target._v; if (v && e.isIntersecting) { startLoad(v); near.unobserve(e.target); } });
-  }, { rootMargin: "1600px 0px" }) : null;
+  }, { rootMargin: SMALL ? "600px 0px" : "1600px 0px" }) : null;
+  var far = SMALL && "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target._v; if (!v) return; if (e.isIntersecting) { if (near) near.observe(e.target); } else unload(v); });
+  }, { rootMargin: "1400px 0px" }) : null;
   function watch(v) {
     if (REDUCE) return; vis.push(v);
     ["loadeddata", "canplay", "stalled", "suspend"].forEach(function (t) { v.addEventListener(t, function () { if (v._on !== false) play(v); }); });
     v.addEventListener("playing", function () { clearTimeout(v._wd); stopFb(v); });
-    if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); if (near) near.observe(v.parentNode); } else { v._on = true; startLoad(v); play(v); }
+    if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); if (near) near.observe(v.parentNode); if (far) far.observe(v.parentNode); } else { v._on = true; startLoad(v); play(v); }
   }
   afterLoad(function () { prefetchAll(); warmImages(); }, 700);
   /* solo se animan las zonas que se ven: lo demás queda en pausa (menos trabajo al hacer scroll rápido) */
