@@ -355,3 +355,7 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
 /* nieve en profundidad: cae sobre el fondo rojo y pasa por detrás de los paneles de lectura */
 .nv-wide .nv-sf:nth-child(3n){filter:blur(1.2px);opacity:.55}
 .nv-wide .nv-sf:nth-child(4n+1){filter:blur(.6px)}
+
+/* iPhone: nunca mostrar el botón nativo de reproducir sobre los videos */
+.nv-reel video::-webkit-media-controls,.nv-pal video::-webkit-media-controls,.nv-reel video::-webkit-media-controls-start-playback-button,.nv-pal video::-webkit-media-controls-start-playback-button,.nv-reel video::-webkit-media-controls-overlay-play-button,.nv-pal video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0;pointer-events:none}
+.nv-reel video,.nv-pal video{pointer-events:none}

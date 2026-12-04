@@ -499,7 +499,7 @@
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1] + "-v";
-      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=3"><source src="' + src + '.mp4?v=3" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
+      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=4"><source src="' + src + '.mp4?v=4" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
       var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true;
       s.appendChild(f); watch(v);
     });
@@ -526,7 +526,7 @@
       var el = document.createElement("article"); el.className = "nv-reel " + (r.side === "r" ? "rv-r" : "rv-l");
       el.innerHTML =
         '<div class="nv-reel-media"><div class="nv-reel-frame">' +
-          '<video muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=3" aria-label="' + r.alt + '"><source src="' + src + '.mp4?v=3" type="video/mp4"></video>' +
+          '<video muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=4" aria-label="' + r.alt + '"><source src="' + src + '.mp4?v=4" type="video/mp4"></video>' +
           '<i class="nv-reel-glare" aria-hidden="true"></i><span class="nv-reel-tag" aria-hidden="true">Edición Navidad</span>' +
         '</div></div>' +
         '<div class="nv-reel-copy"><p class="nv-reel-k">' + r.k + '</p><h3 class="nv-reel-h">' + r.h + '</h3><p class="nv-reel-p">' + r.p + '</p>' +
@@ -534,7 +534,7 @@
       var at = r.at && s.querySelector(r.at), wrap = s.querySelector(":scope > .wrap");
       if (at) at.parentNode.insertBefore(el, at); else if (wrap) wrap.insertBefore(el, wrap.firstChild); else return;
       snow(el, 10);
-      var v = el.querySelector("video"); v.muted = true; v.defaultMuted = true; watch(v, .3);
+      var v = el.querySelector("video"), fr = el.querySelector(".nv-reel-frame"); v.muted = true; v.defaultMuted = true; watch(v);
       if (fine && !REDUCE) {
         fr.addEventListener("pointermove", function (e) {
           var b = fr.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
