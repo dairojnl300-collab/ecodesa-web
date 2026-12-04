@@ -480,7 +480,7 @@
   var REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Respaldo sin <video>: si el navegador (p. ej. iPhone en ahorro de energía) bloquea el autoplay, se anima la hoja de cuadros en un <canvas>
      (sin ningún botón nativo). Si luego el video logra reproducirse (primer toque), se vuelve al video. */
-  var FBS = { chars: { n: 79, fps: 10, w: 216, h: 384 }, reels: { n: 62, fps: 8, w: 288, h: 360 } };
+  var FBS = { chars: { n: 63, fps: 10, w: 216, h: 384 }, reels: { n: 49, fps: 8, w: 288, h: 360 } };
   var fbList = [], fbRaf = 0;
   function fbDraw(now) {
     fbRaf = 0; var any = false;
@@ -499,7 +499,7 @@
     cv.className = "nv-fb"; cv.width = cfg.w; cv.height = cfg.h; cv.setAttribute("aria-hidden", "true");
     var c = v._fb = { cv: cv, ctx: cv.getContext("2d"), cfg: cfg, ok: false, t0: performance.now(), img: new Image() };
     c.img.onload = function () { c.ok = true; c.t0 = performance.now(); fbKick(); };
-    c.img.src = "/assets/img/navidad/f/" + v._sheet.name + ".webp?v=1";
+    c.img.src = "/assets/img/navidad/f/" + v._sheet.name + ".webp?v=2";
     v.parentNode.insertBefore(cv, v.nextSibling); v.style.display = "none"; fbList.push(v);
   }
   function stopFb(v) {
@@ -538,7 +538,7 @@
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1] + "-v";
-      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=5"><source src="' + src + '.mp4?v=5" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
+      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=6"><source src="' + src + '.mp4?v=6" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
       var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true; v._sheet = { name: b[1] + "-v", reel: false };
       s.appendChild(f); watch(v);
     });
@@ -565,7 +565,7 @@
       var el = document.createElement("article"); el.className = "nv-reel " + (r.side === "r" ? "rv-r" : "rv-l");
       el.innerHTML =
         '<div class="nv-reel-media"><div class="nv-reel-frame">' +
-          '<video muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=5" aria-label="' + r.alt + '"><source src="' + src + '.mp4?v=5" type="video/mp4"></video>' +
+          '<video muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=6" aria-label="' + r.alt + '"><source src="' + src + '.mp4?v=6" type="video/mp4"></video>' +
           '<i class="nv-reel-glare" aria-hidden="true"></i><span class="nv-reel-tag" aria-hidden="true">Edición Navidad</span>' +
         '</div></div>' +
         '<div class="nv-reel-copy"><p class="nv-reel-k">' + r.k + '</p><h3 class="nv-reel-h">' + r.h + '</h3><p class="nv-reel-p">' + r.p + '</p>' +
