@@ -301,3 +301,12 @@ html.nv .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.65}
   .nv-crew{margin-top:-6px}
 }
 @media (prefers-reduced-motion:reduce){.nv-crew img{animation:none}}
+
+
+/* personajes por sección */
+.nv-pal{position:absolute;z-index:6;margin:0;pointer-events:none;top:clamp(20px,3.4vw,58px);width:clamp(130px,13vw,200px)}
+.nv-pal.pr{right:calc(max(0px,(100% - 1240px)/2) + clamp(8px,2vw,28px))}
+.nv-pal.pl{left:calc(max(0px,(100% - 1240px)/2) + clamp(8px,2vw,28px))}
+.nv-pal img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:nvBob 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+@media (max-width:640px){.nv-pal{top:4px;width:clamp(70px,19vw,108px)}.nv-pal.pr{right:4px}.nv-pal.pl{left:4px}}
+@media (prefers-reduced-motion:reduce){.nv-pal img{animation:none}}

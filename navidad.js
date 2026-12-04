@@ -471,6 +471,20 @@
       if (io) io.observe(L); else L.classList.add("nv-run");
     });
   }
+  /* ---------- personajes de Navidad: uno por sección, junto al título ---------- */
+  var PALS = [
+    ["#sectores", "duende", "r", 542, 700], ["#servicios", "reno", "r", 538, 700], ["#campo", "muneco", "r", 613, 678],
+    ["#proceso", "papa-noel", "r", 609, 678], [".sec.video", "papa-noel", "l", 609, 678], [".sec.video", "reno", "r", 538, 700]
+  ];
+  function buildPals() {
+    PALS.forEach(function (b, i) {
+      var s = document.querySelector(b[0]); if (!s || s.querySelector(".nv-pal.p-" + b[1] + "." + (b[2] === "l" ? "pl" : "pr"))) return;
+      var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr") + (s.classList.contains("video") ? " pc" : "");
+      f.setAttribute("aria-hidden", "true");
+      f.innerHTML = '<img src="assets/img/navidad/' + b[1] + '.webp" alt="" width="' + b[3] + '" height="' + b[4] + '" loading="lazy" decoding="async" style="animation-delay:' + (-i * 0.6) + 's">';
+      s.appendChild(f);
+    });
+  }
   function heroSwag(heroL) {
     var brand = document.querySelector(".nav-brand"), btn = document.getElementById("nvBtn") || document.getElementById("themeBtn");
     var old = heroL.querySelector(":scope > .nv-swag");
@@ -498,7 +512,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".nv-card .nv-ic[data-i]"), function (el) { el.innerHTML = ICONS[+el.getAttribute("data-i")] || ""; });
     var foot = document.querySelector(".foot");
     if (foot && !foot.querySelector(".nv-foot")) { var f = document.createElement("div"); f.className = "nv-foot nv-only"; f.setAttribute("aria-hidden", "true"); foot.insertBefore(f, foot.firstChild); placeSwag(f, { swags: 3, sag: 16 }); }
-    buildWide();
+    buildWide(); buildPals();
     var t; window.addEventListener("resize", function () {
       clearTimeout(t); t = setTimeout(function () {
         if (heroL) heroSwag(heroL);
