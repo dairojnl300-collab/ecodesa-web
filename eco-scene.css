@@ -65,7 +65,7 @@
 @keyframes esLook{from{transform:translateX(-2px)}to{transform:translateX(3px)}}
 .es-bird{transform-box:view-box!important;animation:esBird 40s linear infinite}
 @keyframes esBird{from{transform:translate(-100px,0)}to{transform:translate(2900px,-20px)}}
-html.fi .es-only{display:none!important}
+html.fi .es-only,html.nv .es-only{display:none!important}
 .es-sec{padding-bottom:0!important;overflow:hidden}
 .es-sec .es-bando{margin-top:clamp(8px,2vw,24px)}
 .es-bando.es-off *{animation-play-state:paused!important}

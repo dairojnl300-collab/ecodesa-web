@@ -36,7 +36,7 @@
   ];
   var floaters = [], k = 0;
   [].forEach.call(document.querySelectorAll("main .sec, .lbg"), function (sec) {
-    if (sec.classList.contains("fi-sec")) return;
+    if (sec.classList.contains("fi-sec") || sec.classList.contains("nv-sec")) return;
     var deco = document.createElement("div");
     deco.className = "eco-deco"; deco.setAttribute("aria-hidden", "true");
     var html = '<div class="eco-pat"></div>', set = sets[k++ % sets.length];
