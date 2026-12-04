@@ -1,3 +1,15 @@
+/* móvil: la barra del navegador al hacer scroll dispara "resize" solo de alto; se ignora para no redibujar la página */
+(function () {
+  try {
+    if (!window.matchMedia || !matchMedia("(pointer:coarse)").matches) return;
+    var w = innerWidth, h = innerHeight;
+    addEventListener("resize", function (e) {
+      var nw = innerWidth, nh = innerHeight;
+      if (nw === w && Math.abs(nh - h) < 220) { e.stopImmediatePropagation(); h = nh; return; }
+      w = nw; h = nh;
+    }, true);
+  } catch (e) {}
+})();
 /* Arranque de ecodesa.co. Se carga antes de pintar la página:
    1) consentimiento de Google denegado por defecto (Consent Mode v2),
    2) defensa contra incrustación del sitio en páginas ajenas (clickjacking),
