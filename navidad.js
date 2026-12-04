@@ -474,7 +474,8 @@
   /* ---------- personajes de Navidad: uno por sección, junto al título ---------- */
   /* ---------- personajes animados: uno por sección, junto al título ---------- */
   var PALS = [
-    ["#sectores", "duende", "r"], ["#servicios", "reno", "r"], ["#campo", "muneco", "r"], [".sec.video", "papa-noel", "l"]
+    ["#sectores", "duende", "r"], ["#servicios", "reno", "r"], ["#campo", "muneco", "r"], [".sec.video", "papa-noel", "l"],
+    ["#contacto", "campanas", "r"], ["#proceso", "velitas", "r"], ["#digital", "enano", "r"]
   ];
   var REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
