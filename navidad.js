@@ -480,7 +480,7 @@
   var REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Respaldo sin <video>: si el navegador (p. ej. iPhone en ahorro de energía) bloquea el autoplay, se anima la hoja de cuadros en un <canvas>
      (sin ningún botón nativo). Si luego el video logra reproducirse (primer toque), se vuelve al video. */
-  var FBS = { chars: { n: 63, fps: 10, w: 216, h: 384 }, reels: { n: 49, fps: 8, w: 288, h: 360 } };
+  var FBS = { chars: { n: 63, fps: 10, w: 216, h: 384 }, reels: { n: 38, fps: 8, w: 288, h: 360 } };
   var fbList = [], fbRaf = 0;
   function fbDraw(now) {
     fbRaf = 0; var any = false;
@@ -499,7 +499,7 @@
     cv.className = "nv-fb"; cv.width = cfg.w; cv.height = cfg.h; cv.setAttribute("aria-hidden", "true");
     var c = v._fb = { cv: cv, ctx: cv.getContext("2d"), cfg: cfg, ok: false, t0: performance.now(), img: new Image() };
     c.img.onload = function () { c.ok = true; c.t0 = performance.now(); fbKick(); };
-    c.img.src = "/assets/img/navidad/f/" + v._sheet.name + ".webp?v=2";
+    c.img.src = "/assets/img/navidad/f/" + v._sheet.name + ".webp?v=3";
     v.parentNode.insertBefore(cv, v.nextSibling); v.style.display = "none"; fbList.push(v);
   }
   function stopFb(v) {
@@ -517,16 +517,52 @@
       if (v.paused || v.currentTime < .05) { if (v.readyState >= 2) startFb(v); else play(v); }
     }, 2200);
   }
+  /* carga de videos: se precargan en segundo plano (cola de 2) apenas termina la página, los más cercanos primero; el que está a la vista salta la cola */
+  var CONN = navigator.connection || {}, SAVE = !!CONN.saveData || /(^|-)2g$|3g/.test(CONN.effectiveType || "");
+  var SMALL = window.matchMedia && matchMedia("(max-width:820px)").matches;
+  function vsrc(base) { return base + (SMALL ? "-m" : "") + ".mp4?v=7"; }
+  var Q = [], act = 0;
+  function loaded(v) { return v._ld; }
+  function startLoad(v) {
+    if (v._ld) return; v._ld = 1; act++; var done = false;
+    function fin() { if (done) return; done = true; act--; pump(); }
+    v.preload = "auto"; v.load();
+    v.addEventListener("canplaythrough", fin, { once: true }); v.addEventListener("error", fin, { once: true });
+    setTimeout(fin, 9000);
+  }
+  function pump() { while (act < 2 && Q.length) { var v = Q.shift(); if (!v._ld) startLoad(v); } }
+  function prefetchAll() {
+    if (SAVE) return;
+    var y = window.scrollY || 0;
+    Q = vis.filter(function (v) { return !v._ld; }).sort(function (a, b) {
+      return Math.abs(a.getBoundingClientRect().top + y - y) - Math.abs(b.getBoundingClientRect().top + y - y);
+    });
+    pump();
+  }
+  /* las imágenes perezosas también se bajan en segundo plano, para que al hacer scroll ya estén listas */
+  function warmImages() {
+    if (SAVE) return;
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[loading="lazy"]')), i = 0;
+    (function step() {
+      for (var n = 0; n < 3 && i < imgs.length; n++, i++) imgs[i].loading = "eager";
+      if (i < imgs.length) setTimeout(step, 350);
+    })();
+  }
+  function afterLoad(fn, delay) { var go = function () { setTimeout(fn, delay); }; if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true }); }
   var vis = [];
   var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var v = e.target._v; if (!v) return; v._on = e.isIntersecting; if (e.isIntersecting) { play(v); fbKick(); } else v.pause(); });
+    es.forEach(function (e) { var v = e.target._v; if (!v) return; v._on = e.isIntersecting; if (e.isIntersecting) { startLoad(v); play(v); fbKick(); } else v.pause(); });
   }, { rootMargin: "200px 0px", threshold: [0, .3] }) : null;
+  var near = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target._v; if (v && e.isIntersecting) { startLoad(v); near.unobserve(e.target); } });
+  }, { rootMargin: "1600px 0px" }) : null;
   function watch(v) {
     if (REDUCE) return; vis.push(v);
     ["loadeddata", "canplay", "stalled", "suspend"].forEach(function (t) { v.addEventListener(t, function () { if (v._on !== false) play(v); }); });
     v.addEventListener("playing", function () { clearTimeout(v._wd); stopFb(v); });
-    if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); } else { v._on = true; play(v); }
+    if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); if (near) near.observe(v.parentNode); } else { v._on = true; startLoad(v); play(v); }
   }
+  afterLoad(function () { prefetchAll(); warmImages(); }, 700);
   /* iPhone (ahorro de energía / primer toque): reintenta reproducir los videos visibles; touchend/click cuentan como gesto del usuario */
   function kick() { vis.forEach(function (v) { if ((v.paused || v._fb) && v._on) { var p; try { p = v.play(); } catch (e) { return; } if (p && p.catch) p.catch(function () {}); } }); }
   ["touchstart", "touchend", "pointerdown", "pointerup", "click", "scroll", "visibilitychange", "orientationchange"].forEach(function (t) { window.addEventListener(t, kick, { passive: true }); });
@@ -538,7 +574,7 @@
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1] + "-v";
-      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=6"><source src="' + src + '.mp4?v=6" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
+      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=6"><source src="' + vsrc(src) + '" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
       var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true; v._sheet = { name: b[1] + "-v", reel: false };
       s.appendChild(f); watch(v);
     });
@@ -565,7 +601,7 @@
       var el = document.createElement("article"); el.className = "nv-reel " + (r.side === "r" ? "rv-r" : "rv-l");
       el.innerHTML =
         '<div class="nv-reel-media"><div class="nv-reel-frame">' +
-          '<video muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=6" aria-label="' + r.alt + '"><source src="' + src + '.mp4?v=6" type="video/mp4"></video>' +
+          '<video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=6" aria-label="' + r.alt + '"><source src="' + vsrc(src) + '" type="video/mp4"></video>' +
           '<i class="nv-reel-glare" aria-hidden="true"></i><span class="nv-reel-tag" aria-hidden="true">Edición Navidad</span>' +
         '</div></div>' +
         '<div class="nv-reel-copy"><p class="nv-reel-k">' + r.k + '</p><h3 class="nv-reel-h">' + r.h + '</h3><p class="nv-reel-p">' + r.p + '</p>' +
