@@ -364,3 +364,11 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
 .nv-fb{display:block;width:100%;height:auto;background:#2a1b55;pointer-events:none}
 .nv-pal-win .nv-fb{aspect-ratio:9/16;border-radius:999px 999px 11px 11px}
 .nv-reel-frame .nv-fb{aspect-ratio:4/5;border-radius:14px;background:#1b2350}
+
+/* rendimiento al hacer scroll: lo que no se ve no se anima */
+html.nv-ioon :is(.nv-reel,.nv-pal,.nv-host,.nv-art,.foot,#nvHero):not(.nv-vis) *{animation-play-state:paused!important}
+@media (max-width:820px){
+  .nv-tw2:nth-child(3n+1),.nv-tw2:nth-child(3n+2){animation:none;opacity:.7}
+  .nv-bulb:nth-child(2n),.nv-orn:nth-child(2n){animation:none}
+  .nv-sf,.nv-wide .nv-sf{filter:none!important}
+}
