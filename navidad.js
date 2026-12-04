@@ -471,6 +471,85 @@
       if (io) io.observe(L); else L.classList.add("nv-run");
     });
   }
+  /* ---------- personajes de Navidad: uno por sección, junto al título ---------- */
+  /* ---------- personajes animados: uno por sección, junto al título ---------- */
+  var PALS = [
+    ["#sectores", "duende", "r", 280, 498], ["#servicios", "reno", "r", 280, 498], ["#campo", "muneco", "r", 280, 496],
+    ["#proceso", "papa-noel", "r", 280, 498], [".sec.video", "papa-noel", "l", 280, 498]
+  ];
+  var UA = navigator.userAgent, REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* WebM con transparencia: Chrome, Edge, Firefox y Android. Safari/iOS muestran la imagen fija. */
+  var ALPHA = !REDUCE && !/iP(hone|ad|od)/.test(UA) && /Chrome|Chromium|Firefox|Edg\//.test(UA);
+  var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { rootMargin: "200px 0px" }) : null;
+  function watch(v) { if (vio) vio.observe(v); else v.autoplay = true; }
+  function buildPals() {
+    PALS.forEach(function (b) {
+      var s = document.querySelector(b[0]); if (!s || s.querySelector(".nv-pal.p-" + b[1])) return;
+      var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
+      f.setAttribute("aria-hidden", "true");
+      var src = "assets/img/navidad/" + b[1], dim = ' width="' + b[3] + '" height="' + b[4] + '"';
+      if (ALPHA) {
+        f.innerHTML = '<video muted loop playsinline preload="none" disablepictureinpicture' + dim + ' poster="' + src + '-0.webp"><source src="' + src + '.webm" type="video/webm"></video>';
+        watch(f.firstChild);
+      } else f.innerHTML = '<img src="' + src + '-0.webp" alt=""' + dim + ' loading="lazy" decoding="async">';
+      s.appendChild(f);
+    });
+  }
+  /* ---------- postales en video: una por sección, con inclinación 3D, pausa y progreso ---------- */
+  var WA = "https://wa.me/573246886824?text=";
+  var REELS = [
+    { sec: "#servicios", at: ".areas", v: "plaza", side: "l", k: "Canasta navideña ECODESA", h: "Todo lo que tu negocio necesita, <em>en una sola canasta.</em>",
+      p: "Ambiental, SG-SST, saneamiento y gestión del riesgo con un solo equipo. Arma tu paquete de fin de año y cierra diciembre sin pendientes.",
+      cta: "Arma tu canasta", msg: "Hola ECODESA, quiero armar mi paquete de servicios de fin de año.", alt: "Papá Noel con una canasta de regalos junto a su reno" },
+    { sec: "#proceso", at: ".route-track", v: "camino", side: "r", k: "Vamos hasta tu negocio", h: "Llegamos a tu sede, <em>como en Navidad.</em>",
+      p: "Visitamos, medimos y documentamos en tu operación. Tú sigues atendiendo la temporada alta; nosotros dejamos todo listo.",
+      cta: "Agenda la visita", msg: "Hola ECODESA, quiero agendar una visita de diagnóstico en mi negocio.", alt: "Papá Noel camina por la nieve con su saco y un farol" },
+    { sec: "#contacto", at: null, v: "regalo", side: "l", k: "Regalo de fin de año", h: "El mejor regalo: <em>empezar enero en regla.</em>",
+      p: "Escríbenos hoy y te decimos qué le falta a tu negocio antes de la próxima visita de inspección.",
+      cta: "Escríbenos por WhatsApp", msg: "Hola ECODESA, quiero cerrar el año en regla. ¿Me ayudan con un diagnóstico?", alt: "Papá Noel entrega un regalo a una niña frente a su casa" }
+  ];
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  function buildReels() {
+    var fine = window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
+    REELS.forEach(function (r) {
+      var s = document.querySelector(r.sec); if (!s || s.querySelector(".nv-reel")) return;
+      var src = "/assets/img/navidad/" + r.v;
+      var el = document.createElement("article"); el.className = "nv-reel " + (r.side === "r" ? "rv-r" : "rv-l");
+      el.innerHTML =
+        '<div class="nv-reel-media"><div class="nv-reel-frame">' +
+          '<video muted loop playsinline preload="none" disablepictureinpicture width="540" height="676" poster="' + src + '.webp" aria-label="' + r.alt + '"><source src="' + src + '.mp4" type="video/mp4"></video>' +
+          '<i class="nv-reel-glare" aria-hidden="true"></i><span class="nv-reel-tag" aria-hidden="true">Edición Navidad</span>' +
+          '<button type="button" class="nv-reel-btn" aria-label="Pausar video">' + PAUSE + '</button>' +
+          '<span class="nv-reel-bar" aria-hidden="true"><i></i></span>' +
+        '</div></div>' +
+        '<div class="nv-reel-copy"><p class="nv-reel-k">' + r.k + '</p><h3 class="nv-reel-h">' + r.h + '</h3><p class="nv-reel-p">' + r.p + '</p>' +
+        '<a class="btn btn-green nv-reel-cta" target="_blank" rel="noopener" href="' + WA + encodeURIComponent(r.msg) + '">' + r.cta + '</a></div>';
+      var at = r.at && s.querySelector(r.at), wrap = s.querySelector(":scope > .wrap");
+      if (at) at.parentNode.insertBefore(el, at); else if (wrap) wrap.insertBefore(el, wrap.firstChild); else return;
+      snow(el, 10);
+      var v = el.querySelector("video"), btn = el.querySelector(".nv-reel-btn"), bar = el.querySelector(".nv-reel-bar i"), fr = el.querySelector(".nv-reel-frame");
+      var user = false;
+      function sync() { var p = v.paused; btn.innerHTML = p ? PLAY : PAUSE; btn.setAttribute("aria-label", p ? "Reproducir video" : "Pausar video"); el.classList.toggle("is-paused", p); }
+      v.addEventListener("play", sync); v.addEventListener("pause", sync);
+      btn.addEventListener("click", function () { user = !v.paused; if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause(); });
+      (function tick() { if (v.duration) bar.style.transform = "scaleX(" + (v.currentTime / v.duration).toFixed(4) + ")"; requestAnimationFrame(tick); })();
+      if (!REDUCE && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting && !user) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else if (!e.isIntersecting) v.pause(); });
+      }, { threshold: .35 }).observe(v);
+      sync();
+      if (fine && !REDUCE) {
+        fr.addEventListener("pointermove", function (e) {
+          var b = fr.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+          fr.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); fr.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg");
+          fr.style.setProperty("--gx", ((x + .5) * 100).toFixed(1) + "%"); fr.style.setProperty("--gy", ((y + .5) * 100).toFixed(1) + "%");
+          fr.classList.add("is-tilt");
+        });
+        fr.addEventListener("pointerleave", function () { fr.classList.remove("is-tilt"); fr.style.setProperty("--rx", "0deg"); fr.style.setProperty("--ry", "0deg"); });
+      }
+    });
+  }
   function heroSwag(heroL) {
     var brand = document.querySelector(".nav-brand"), btn = document.getElementById("nvBtn") || document.getElementById("themeBtn");
     var old = heroL.querySelector(":scope > .nv-swag");
@@ -498,7 +577,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".nv-card .nv-ic[data-i]"), function (el) { el.innerHTML = ICONS[+el.getAttribute("data-i")] || ""; });
     var foot = document.querySelector(".foot");
     if (foot && !foot.querySelector(".nv-foot")) { var f = document.createElement("div"); f.className = "nv-foot nv-only"; f.setAttribute("aria-hidden", "true"); foot.insertBefore(f, foot.firstChild); placeSwag(f, { swags: 3, sag: 16 }); }
-    buildWide();
+    buildWide(); buildPals(); buildReels();
     var t; window.addEventListener("resize", function () {
       clearTimeout(t); t = setTimeout(function () {
         if (heroL) heroSwag(heroL);
