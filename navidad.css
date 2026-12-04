@@ -359,3 +359,8 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
 /* iPhone: nunca mostrar el botón nativo de reproducir sobre los videos */
 .nv-reel video::-webkit-media-controls,.nv-pal video::-webkit-media-controls,.nv-reel video::-webkit-media-controls-start-playback-button,.nv-pal video::-webkit-media-controls-start-playback-button,.nv-reel video::-webkit-media-controls-overlay-play-button,.nv-pal video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0;pointer-events:none}
 .nv-reel video,.nv-pal video{pointer-events:none}
+
+/* respaldo en canvas cuando el navegador no deja reproducir el video solo */
+.nv-fb{display:block;width:100%;height:auto;background:#2a1b55;pointer-events:none}
+.nv-pal-win .nv-fb{aspect-ratio:9/16;border-radius:999px 999px 11px 11px}
+.nv-reel-frame .nv-fb{aspect-ratio:4/5;border-radius:14px;background:#1b2350}

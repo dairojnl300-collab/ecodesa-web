@@ -478,19 +478,58 @@
     ["#contacto", "campanas", "r"], ["#proceso", "velitas", "r"], ["#digital", "enano", "r"]
   ];
   var REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function play(v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  /* Respaldo sin <video>: si el navegador (p. ej. iPhone en ahorro de energía) bloquea el autoplay, se anima la hoja de cuadros en un <canvas>
+     (sin ningún botón nativo). Si luego el video logra reproducirse (primer toque), se vuelve al video. */
+  var FBS = { chars: { n: 79, fps: 10, w: 216, h: 384 }, reels: { n: 62, fps: 8, w: 288, h: 360 } };
+  var fbList = [], fbRaf = 0;
+  function fbDraw(now) {
+    fbRaf = 0; var any = false;
+    fbList.forEach(function (v) {
+      var c = v._fb; if (!c || !c.ok || !v._on) return; any = true;
+      var k = c.cfg, t = ((now - c.t0) / 1000 * k.fps) % k.n, i = Math.floor(t), f = t - i, j = (i + 1) % k.n, x = c.ctx;
+      x.globalAlpha = 1; x.drawImage(c.img, (i % 8) * k.w, Math.floor(i / 8) * k.h, k.w, k.h, 0, 0, k.w, k.h);
+      if (f > .04) { x.globalAlpha = f; x.drawImage(c.img, (j % 8) * k.w, Math.floor(j / 8) * k.h, k.w, k.h, 0, 0, k.w, k.h); }
+    });
+    if (any) fbRaf = requestAnimationFrame(fbDraw);
+  }
+  function fbKick() { if (!fbRaf && fbList.length) fbRaf = requestAnimationFrame(fbDraw); }
+  function startFb(v) {
+    if (v._fb || !v._sheet) return;
+    var cfg = v._sheet.reel ? FBS.reels : FBS.chars, cv = document.createElement("canvas");
+    cv.className = "nv-fb"; cv.width = cfg.w; cv.height = cfg.h; cv.setAttribute("aria-hidden", "true");
+    var c = v._fb = { cv: cv, ctx: cv.getContext("2d"), cfg: cfg, ok: false, t0: performance.now(), img: new Image() };
+    c.img.onload = function () { c.ok = true; c.t0 = performance.now(); fbKick(); };
+    c.img.src = "/assets/img/navidad/f/" + v._sheet.name + ".webp?v=1";
+    v.parentNode.insertBefore(cv, v.nextSibling); v.style.display = "none"; fbList.push(v);
+  }
+  function stopFb(v) {
+    var c = v._fb; if (!c) return; v._fb = null; v.style.display = "";
+    if (c.cv.parentNode) c.cv.parentNode.removeChild(c.cv);
+    fbList = fbList.filter(function (x) { return x !== v; });
+  }
+  function play(v) {
+    v.muted = true; var p;
+    try { p = v.play(); } catch (e) { if (v._on !== false) startFb(v); return; }
+    if (p && p.catch) p.catch(function () { if (v._on !== false) startFb(v); });
+    clearTimeout(v._wd);
+    v._wd = setTimeout(function () {
+      if (v._on === false || v._fb) return;
+      if (v.paused || v.currentTime < .05) { if (v.readyState >= 2) startFb(v); else play(v); }
+    }, 2200);
+  }
   var vis = [];
   var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.target._on = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); });
+    es.forEach(function (e) { var v = e.target._v; if (!v) return; v._on = e.isIntersecting; if (e.isIntersecting) { play(v); fbKick(); } else v.pause(); });
   }, { rootMargin: "200px 0px", threshold: [0, .3] }) : null;
   function watch(v) {
     if (REDUCE) return; vis.push(v);
     ["loadeddata", "canplay", "stalled", "suspend"].forEach(function (t) { v.addEventListener(t, function () { if (v._on !== false) play(v); }); });
-    if (vio) vio.observe(v); else play(v);
+    v.addEventListener("playing", function () { clearTimeout(v._wd); stopFb(v); });
+    if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); } else { v._on = true; play(v); }
   }
-  /* iPhone (ahorro de energía / primer toque): reintenta reproducir los videos visibles */
-  function kick() { vis.forEach(function (v) { if (v.paused && v._on) play(v); }); }
-  ["touchstart", "pointerdown", "scroll", "visibilitychange", "orientationchange"].forEach(function (t) { window.addEventListener(t, kick, { passive: true }); });
+  /* iPhone (ahorro de energía / primer toque): reintenta reproducir los videos visibles; touchend/click cuentan como gesto del usuario */
+  function kick() { vis.forEach(function (v) { if ((v.paused || v._fb) && v._on) { var p; try { p = v.play(); } catch (e) { return; } if (p && p.catch) p.catch(function () {}); } }); }
+  ["touchstart", "touchend", "pointerdown", "pointerup", "click", "scroll", "visibilitychange", "orientationchange"].forEach(function (t) { window.addEventListener(t, kick, { passive: true }); });
   setInterval(kick, 2500);
   /* personajes en video dentro de una ventana en arco (como las de la Puerta del Reloj); MP4 funciona en iPhone y Android */
   function buildPals() {
@@ -500,7 +539,7 @@
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1] + "-v";
       f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=5"><source src="' + src + '.mp4?v=5" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
-      var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true;
+      var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true; v._sheet = { name: b[1] + "-v", reel: false };
       s.appendChild(f); watch(v);
     });
   }
@@ -534,7 +573,7 @@
       var at = r.at && s.querySelector(r.at), wrap = s.querySelector(":scope > .wrap");
       if (at) at.parentNode.insertBefore(el, at); else if (wrap) wrap.insertBefore(el, wrap.firstChild); else return;
       snow(el, 10);
-      var v = el.querySelector("video"), fr = el.querySelector(".nv-reel-frame"); v.muted = true; v.defaultMuted = true; watch(v);
+      var v = el.querySelector("video"), fr = el.querySelector(".nv-reel-frame"); v.muted = true; v.defaultMuted = true; v._sheet = { name: r.v, reel: true }; watch(v);
       if (fine && !REDUCE) {
         fr.addEventListener("pointermove", function (e) {
           var b = fr.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
