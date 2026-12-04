@@ -6,6 +6,7 @@
 (function () {
   var root = document.documentElement;
   var INK = "#1c0d0a", R = "#d4202c", DR = "#8f0f1a", GO = "#f6c445", GL = "#ffe08a", G = "#1d8a46", DG = "#0e5a2c", CR = "#fff6e6", W = "#ffffff";
+  var LITE = window.matchMedia && matchMedia("(max-width:820px)").matches;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var q = null; try { q = new URLSearchParams(location.search).get("navidad"); } catch (e) {}
   var d = new Date(), season = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6) || q === "1";
@@ -467,7 +468,7 @@
       s.classList.add("nv-host");
       s.insertBefore(L, s.firstChild);
       if (!isFoot) placeSwag(L, { swags: 3, sag: 14, th: 7, ornR: 5, sagm: 8 });
-      snow(L, isFoot ? 24 : 46);
+      snow(L, isFoot ? (LITE ? 8 : 24) : (LITE ? 10 : 46));
       if (io) io.observe(L); else L.classList.add("nv-run");
     });
   }
@@ -563,6 +564,15 @@
     if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); if (near) near.observe(v.parentNode); } else { v._on = true; startLoad(v); play(v); }
   }
   afterLoad(function () { prefetchAll(); warmImages(); }, 700);
+  /* solo se animan las zonas que se ven: lo demás queda en pausa (menos trabajo al hacer scroll rápido) */
+  var nvScan = function () {};
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("nv-vis", e.isIntersecting); }); }, { rootMargin: "160px 0px" });
+    function scan() { Array.prototype.forEach.call(document.querySelectorAll(".nv-reel,.nv-pal,.nv-host,.nv-art,.foot,#nvHero"), function (el) { if (!el._vio) { el._vio = 1; io.observe(el); } }); }
+    nvScan = scan; document.documentElement.classList.add("nv-ioon");
+    afterLoad(scan, 0); setTimeout(scan, 1200); setTimeout(scan, 3500);
+  })();
   /* iPhone (ahorro de energía / primer toque): reintenta reproducir los videos visibles; touchend/click cuentan como gesto del usuario */
   function kick() { vis.forEach(function (v) { if ((v.paused || v._fb) && v._on) { var p; try { p = v.play(); } catch (e) { return; } if (p && p.catch) p.catch(function () {}); } }); }
   ["touchstart", "touchend", "pointerdown", "pointerup", "click", "scroll", "visibilitychange", "orientationchange"].forEach(function (t) { window.addEventListener(t, kick, { passive: true }); });
@@ -608,7 +618,7 @@
         '<a class="btn btn-green nv-reel-cta" target="_blank" rel="noopener" href="' + WA + encodeURIComponent(r.msg) + '">' + r.cta + '</a></div>';
       var at = r.at && s.querySelector(r.at), wrap = s.querySelector(":scope > .wrap");
       if (at) at.parentNode.insertBefore(el, at); else if (wrap) wrap.insertBefore(el, wrap.firstChild); else return;
-      snow(el, 10);
+      snow(el, LITE ? 6 : 10);
       var v = el.querySelector("video"), fr = el.querySelector(".nv-reel-frame"); v.muted = true; v.defaultMuted = true; v._sheet = { name: r.v, reel: true }; watch(v);
       if (fine && !REDUCE) {
         fr.addEventListener("pointermove", function (e) {
@@ -633,7 +643,7 @@
   function build() {
     if (built) return; built = true;
     var heroL = document.getElementById("nvHero");
-    if (heroL) { heroSwag(heroL); snow(heroL, 22); }
+    if (heroL) { heroSwag(heroL); snow(heroL, LITE ? 12 : 22); }
     Array.prototype.forEach.call(document.querySelectorAll(".nv-star[data-nv]"), function (p) { p.innerHTML = badge(); });
     var art = document.getElementById("nvArt");
     if (art) {
@@ -643,7 +653,7 @@
         new IntersectionObserver(function (es) { es.forEach(function (e) { art.classList.toggle("nv-run", e.isIntersecting); }); }, { rootMargin: "120px 0px" }).observe(art);
       }
       placeSwag(art, { swags: 3, sag: 26, th: 9, ornR: 7 });
-      snow(art, 26);
+      snow(art, LITE ? 12 : 26);
     }
     Array.prototype.forEach.call(document.querySelectorAll(".nv-card .nv-ic[data-i]"), function (el) { el.innerHTML = ICONS[+el.getAttribute("data-i")] || ""; });
     var foot = document.querySelector(".foot");
@@ -669,12 +679,12 @@
       var next = !root.classList.contains("nv");
       root.classList.toggle("nv", next);
       try { localStorage.setItem("ecodesa-nv", next ? "on" : "off"); } catch (e) {}
-      if (next) build();
+      if (next) { build(); setTimeout(nvScan, 400); }
       sync();
     });
     sync();
     themeBtn.parentNode.insertBefore(b, themeBtn);
   }
-  function start() { mountBtn(); if (root.classList.contains("nv")) build(); }
+  function start() { mountBtn(); if (root.classList.contains("nv")) { build(); setTimeout(nvScan, 400); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
