@@ -372,3 +372,19 @@ html.nv-ioon :is(.nv-reel,.nv-pal,.nv-host,.nv-art,.foot,#nvHero):not(.nv-vis) *
   .nv-bulb:nth-child(2n),.nv-orn:nth-child(2n){animation:none}
   .nv-sf,.nv-wide .nv-sf{filter:none!important}
 }
+
+/* contraste: todo texto que cae sobre el marco rojo va en crema (no en tinta oscura) */
+html.nv:not([data-theme=dark]) .seals-note,html.nv:not([data-theme=dark]) .img-note,html.nv:not([data-theme=dark]) .campo figcaption,
+html.nv:not([data-theme=dark]) .foot,html.nv:not([data-theme=dark]) .foot a,html.nv:not([data-theme=dark]) .foot p,html.nv:not([data-theme=dark]) .foot li,html.nv:not([data-theme=dark]) .foot small,html.nv:not([data-theme=dark]) .foot span{color:#fff6e6}
+html.nv:not([data-theme=dark]) .foot a:hover{color:#ffe08a}
+/* móvil: sin textura enmascarada ni nieve en el marco rojo de cada sección (pintar eso al hacer scroll es lo más costoso) */
+@media (max-width:820px){
+  html.nv .nv-wide .nv-tex,html.nv .nv-wide .nv-snow,html.nv .nv-wide .nv-glow-w{display:none!important}
+  html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec){background:linear-gradient(180deg,var(--nv-pg1),var(--nv-pg2))!important}
+}
+html.nv:not([data-theme=dark]) .foot-c .foot-legal a,html.nv:not([data-theme=dark]) .foot-c .foot-legal .linkbtn{color:#fff6e6}
+/* móvil: solo cae la nieve y corren los videos; luces, destellos y adornos quedan quietos (scroll fluido) */
+@media (max-width:820px){
+  html.nv :is(.nv-only,.nv-wide,.nv-scene,.nv-swag,.nv-hang,.nv-pal,.nv-reel,.nv-btn,.nv-foot,.nv-art) :not(.nv-sf),
+  html.nv :is(.nv-hang,.nv-pal,.nv-reel){animation:none!important}
+}
