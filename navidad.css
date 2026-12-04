@@ -352,8 +352,6 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
 /* fondo del resto de la página = fondo de la portada: rayos, copos y patrón */
 .nv-wide .nv-sf{width:calc(var(--s,12px)*1.4);height:calc(var(--s,12px)*1.4)}
 .nv-wide .nv-glow-w{filter:brightness(1.7)}
-
-.nv-snowall{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
-.nv-snowall .nv-snow{z-index:auto}
-.nv-snowall .nv-sf{opacity:.72;filter:drop-shadow(0 0 2px rgba(150,15,30,.6))}
-.nv-snowall .nv-sf.g{filter:drop-shadow(0 0 2px rgba(120,70,0,.5))}
+/* nieve en profundidad: cae sobre el fondo rojo y pasa por detrás de los paneles de lectura */
+.nv-wide .nv-sf:nth-child(3n){filter:blur(1.2px);opacity:.55}
+.nv-wide .nv-sf:nth-child(4n+1){filter:blur(.6px)}
