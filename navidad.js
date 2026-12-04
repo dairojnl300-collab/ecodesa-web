@@ -472,18 +472,31 @@
     });
   }
   /* ---------- personajes de Navidad: uno por sección, junto al título ---------- */
+  /* ---------- personajes animados: uno por sección, junto al título ---------- */
   var PALS = [
-    ["#sectores", "duende", "r", 542, 700], ["#servicios", "reno", "r", 538, 700], ["#campo", "muneco", "r", 613, 678],
-    ["#proceso", "papa-noel", "r", 609, 678], [".sec.video", "papa-noel", "l", 609, 678], [".sec.video", "reno", "r", 538, 700]
+    ["#sectores", "duende", "r", 280, 498], ["#servicios", "reno", "r", 280, 498], ["#campo", "muneco", "r", 280, 496],
+    ["#proceso", "papa-noel", "r", 280, 498], [".sec.video", "papa-noel", "l", 280, 498]
   ];
+  var UA = navigator.userAgent, REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* WebM con transparencia: Chrome, Edge, Firefox y Android. Safari/iOS muestran la imagen fija. */
+  var ALPHA = !REDUCE && !/iP(hone|ad|od)/.test(UA) && /Chrome|Chromium|Firefox|Edg\//.test(UA);
+  var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { rootMargin: "200px 0px" }) : null;
+  function watch(v) { if (vio) vio.observe(v); else v.autoplay = true; }
   function buildPals() {
-    PALS.forEach(function (b, i) {
-      var s = document.querySelector(b[0]); if (!s || s.querySelector(".nv-pal.p-" + b[1] + "." + (b[2] === "l" ? "pl" : "pr"))) return;
-      var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr") + (s.classList.contains("video") ? " pc" : "");
+    PALS.forEach(function (b) {
+      var s = document.querySelector(b[0]); if (!s || s.querySelector(".nv-pal.p-" + b[1])) return;
+      var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
-      f.innerHTML = '<img src="assets/img/navidad/' + b[1] + '.webp" alt="" width="' + b[3] + '" height="' + b[4] + '" loading="lazy" decoding="async" style="animation-delay:' + (-i * 0.6) + 's">';
+      var src = "assets/img/navidad/" + b[1], dim = ' width="' + b[3] + '" height="' + b[4] + '"';
+      if (ALPHA) {
+        f.innerHTML = '<video muted loop playsinline preload="none" disablepictureinpicture' + dim + ' poster="' + src + '-0.webp"><source src="' + src + '.webm" type="video/webm"></video>';
+        watch(f.firstChild);
+      } else f.innerHTML = '<img src="' + src + '-0.webp" alt=""' + dim + ' loading="lazy" decoding="async">';
       s.appendChild(f);
     });
+    if (!REDUCE) Array.prototype.forEach.call(document.querySelectorAll(".nv-post video"), function (v) { v.muted = true; watch(v); });
   }
   function heroSwag(heroL) {
     var brand = document.querySelector(".nav-brand"), btn = document.getElementById("nvBtn") || document.getElementById("themeBtn");
