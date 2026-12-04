@@ -490,7 +490,7 @@
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1] + "-v";
-      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp"><source src="' + src + '.mp4" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
+      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=2"><source src="' + src + '.mp4?v=2" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
       var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true;
       s.appendChild(f); watch(v);
     });
