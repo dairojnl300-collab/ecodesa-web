@@ -478,11 +478,20 @@
     ["#contacto", "campanas", "r"], ["#proceso", "velitas", "r"], ["#digital", "enano", "r"]
   ];
   var REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function play(v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var vis = [];
   var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
-  }, { rootMargin: "200px 0px" }) : null;
-  function watch(v) { if (REDUCE) return; if (vio) vio.observe(v); else play(v); }
+    es.forEach(function (e) { e.target._on = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); });
+  }, { rootMargin: "200px 0px", threshold: [0, .3] }) : null;
+  function watch(v) {
+    if (REDUCE) return; vis.push(v);
+    ["loadeddata", "canplay", "stalled", "suspend"].forEach(function (t) { v.addEventListener(t, function () { if (v._on !== false) play(v); }); });
+    if (vio) vio.observe(v); else play(v);
+  }
+  /* iPhone (ahorro de energía / primer toque): reintenta reproducir los videos visibles */
+  function kick() { vis.forEach(function (v) { if (v.paused && v._on) play(v); }); }
+  ["touchstart", "pointerdown", "scroll", "visibilitychange", "orientationchange"].forEach(function (t) { window.addEventListener(t, kick, { passive: true }); });
+  setInterval(kick, 2500);
   /* personajes en video dentro de una ventana en arco (como las de la Puerta del Reloj); MP4 funciona en iPhone y Android */
   function buildPals() {
     PALS.forEach(function (b) {
@@ -490,7 +499,7 @@
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1] + "-v";
-      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=2"><source src="' + src + '.mp4?v=2" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
+      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=3"><source src="' + src + '.mp4?v=3" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
       var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true;
       s.appendChild(f); watch(v);
     });
@@ -517,26 +526,15 @@
       var el = document.createElement("article"); el.className = "nv-reel " + (r.side === "r" ? "rv-r" : "rv-l");
       el.innerHTML =
         '<div class="nv-reel-media"><div class="nv-reel-frame">' +
-          '<video muted loop playsinline preload="none" disablepictureinpicture width="540" height="676" poster="' + src + '.webp" aria-label="' + r.alt + '"><source src="' + src + '.mp4" type="video/mp4"></video>' +
+          '<video muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=3" aria-label="' + r.alt + '"><source src="' + src + '.mp4?v=3" type="video/mp4"></video>' +
           '<i class="nv-reel-glare" aria-hidden="true"></i><span class="nv-reel-tag" aria-hidden="true">Edición Navidad</span>' +
-          '<button type="button" class="nv-reel-btn" aria-label="Pausar video">' + PAUSE + '</button>' +
-          '<span class="nv-reel-bar" aria-hidden="true"><i></i></span>' +
         '</div></div>' +
         '<div class="nv-reel-copy"><p class="nv-reel-k">' + r.k + '</p><h3 class="nv-reel-h">' + r.h + '</h3><p class="nv-reel-p">' + r.p + '</p>' +
         '<a class="btn btn-green nv-reel-cta" target="_blank" rel="noopener" href="' + WA + encodeURIComponent(r.msg) + '">' + r.cta + '</a></div>';
       var at = r.at && s.querySelector(r.at), wrap = s.querySelector(":scope > .wrap");
       if (at) at.parentNode.insertBefore(el, at); else if (wrap) wrap.insertBefore(el, wrap.firstChild); else return;
       snow(el, 10);
-      var v = el.querySelector("video"), btn = el.querySelector(".nv-reel-btn"), bar = el.querySelector(".nv-reel-bar i"), fr = el.querySelector(".nv-reel-frame");
-      var user = false;
-      function sync() { var p = v.paused; btn.innerHTML = p ? PLAY : PAUSE; btn.setAttribute("aria-label", p ? "Reproducir video" : "Pausar video"); el.classList.toggle("is-paused", p); }
-      v.addEventListener("play", sync); v.addEventListener("pause", sync);
-      btn.addEventListener("click", function () { user = !v.paused; if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause(); });
-      (function tick() { if (v.duration) bar.style.transform = "scaleX(" + (v.currentTime / v.duration).toFixed(4) + ")"; requestAnimationFrame(tick); })();
-      if (!REDUCE && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting && !user) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else if (!e.isIntersecting) v.pause(); });
-      }, { threshold: .35 }).observe(v);
-      sync();
+      var v = el.querySelector("video"); v.muted = true; v.defaultMuted = true; watch(v, .3);
       if (fine && !REDUCE) {
         fr.addEventListener("pointermove", function (e) {
           var b = fr.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
