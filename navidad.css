@@ -281,3 +281,23 @@ html.nv .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.65}
 @media (max-width:640px){
   html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec):not(.digital)>.wrap{width:calc(100% - 20px);padding:22px 14px;border-radius:22px;box-shadow:4px 6px 0 rgba(0,0,0,.28)}
 }
+
+
+/* ===== postales y personajes de Navidad ===== */
+.nv-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);max-width:1040px;margin:clamp(34px,4vw,56px) auto 0;padding:0 8px}
+.nv-post{margin:0;padding:10px 10px 12px;border-radius:20px;background:#fff6e6;border:3px solid var(--nv-go);box-shadow:5px 7px 0 rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.nv-post:nth-child(1){transform:rotate(-2.2deg)}.nv-post:nth-child(2){transform:translateY(-10px) rotate(1.2deg)}.nv-post:nth-child(3){transform:rotate(2.4deg)}
+@media (hover:hover) and (pointer:fine){.nv-post:hover{transform:translateY(-6px) rotate(0)}}
+.nv-post img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.nv-crew{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,28px);margin:clamp(-22px,-2vw,-10px) auto 0;position:relative;z-index:2;pointer-events:none}
+.nv-crew img{display:block;width:auto;height:clamp(110px,16vw,210px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform-origin:50% 100%;animation:nvBob 3.6s ease-in-out infinite}
+.nv-crew .c1{animation-delay:-.6s}.nv-crew .c2{height:clamp(130px,19vw,250px);animation-delay:-1.4s}.nv-crew .c3{animation-delay:-2.2s}.nv-crew .c4{height:clamp(120px,18vw,235px);animation-delay:-3s}
+@keyframes nvBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
+.nv-art.nv-io:not(.nv-run)~.wrap .nv-crew img{animation-play-state:paused}
+@media (max-width:640px){
+  .nv-posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 16px 18px;margin-inline:-6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nv-posts::-webkit-scrollbar{display:none}
+  .nv-post{flex:0 0 74%;scroll-snap-align:center;transform:none!important}
+  .nv-crew{margin-top:-6px}
+}
+@media (prefers-reduced-motion:reduce){.nv-crew img{animation:none}}
