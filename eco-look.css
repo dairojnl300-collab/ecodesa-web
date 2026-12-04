@@ -2,14 +2,14 @@
    Fuera de la edición Fiestas (html.fi conserva su propio estilo). Decoración aria-hidden y sin clics. */
 @font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/lilita-one-400.woff2) format('woff2')}
 
-html:not(.fi) main .sec h2,html:not(.fi) main .sec h3{font-family:"Lilita One","Archivo",system-ui,sans-serif;font-weight:400;letter-spacing:.005em}
+html:not(.fi):not(.nv) main .sec h2,html:not(.fi):not(.nv) main .sec h3{font-family:"Lilita One","Archivo",system-ui,sans-serif;font-weight:400;letter-spacing:.005em}
 
 :root{--eco-fig:#2E6B1F;--eco-pat:.30;--eco-big:.42}
 [data-theme=dark]{--eco-fig:#9fd86a;--eco-pat:.20;--eco-big:.34}
 
 .eco-on{isolation:isolate}
 .eco-deco{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;color:var(--eco-fig)}
-html.fi .eco-deco{display:none}
+html.fi .eco-deco,html.nv .eco-deco{display:none}
 .eco-pat{position:absolute;inset:0;opacity:var(--eco-pat);background:currentColor;
     -webkit-mask-image:var(--eco-tile),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:var(--eco-tile),linear-gradient(transparent,#000 14%,#000 86%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-size:360px 360px,100% 100%;mask-size:360px 360px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat}

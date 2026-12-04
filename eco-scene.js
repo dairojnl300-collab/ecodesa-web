@@ -284,7 +284,7 @@
   function auto() {
     var box = document.getElementById("esScene"), root = document.documentElement, done = false;
     if (!box) return;
-    function go() { if (!done && !root.classList.contains("fi")) { done = true; mount(box); } }
+    function go() { if (!done && !root.classList.contains("fi") && !root.classList.contains("nv")) { done = true; mount(box); } }
     go();
     if (!done && "MutationObserver" in window) new MutationObserver(go).observe(root, { attributes: true, attributeFilter: ["class"] });
   }

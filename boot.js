@@ -26,6 +26,13 @@ gtag("consent", "default", { ad_storage: "denied", analytics_storage: "denied", 
     var season = (dt.getMonth() === 10 && dt.getDate() <= 16) || q === "1";
     if (q === "0") season = false;
     if (season && (q === "1" || !off)) d.classList.add("fi");
+    /* Navidad: 1 de diciembre – 6 de enero (?navidad=1 la fuerza, ?navidad=0 la apaga; el botón de la bola la recuerda) */
+    var qn = null, offn = false;
+    try { qn = new URLSearchParams(location.search).get("navidad"); } catch (e) {}
+    try { offn = localStorage.getItem("ecodesa-nv") === "off"; } catch (e) {}
+    var nv = dt.getMonth() === 11 || (dt.getMonth() === 0 && dt.getDate() <= 6) || qn === "1";
+    if (qn === "0") nv = false;
+    if (nv && (qn === "1" || !offn)) d.classList.add("nv");
   }
   if (me && me.hasAttribute("data-js")) {
     d.classList.add("js");
