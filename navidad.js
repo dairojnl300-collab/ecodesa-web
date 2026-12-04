@@ -474,28 +474,24 @@
   /* ---------- personajes de Navidad: uno por sección, junto al título ---------- */
   /* ---------- personajes animados: uno por sección, junto al título ---------- */
   var PALS = [
-    ["#sectores", "duende", "r", 280, 498], ["#servicios", "reno", "r", 280, 498], ["#campo", "muneco", "r", 360, 409, 1],
-    [".sec.video", "papa-noel", "l", 360, 416, 1]
+    ["#sectores", "duende", "r"], ["#servicios", "reno", "r"], ["#campo", "muneco", "r"], [".sec.video", "papa-noel", "l"]
   ];
-  var UA = navigator.userAgent, REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* WebM con transparencia: Chrome, Edge, Firefox y Android. Safari/iOS muestran la imagen fija. */
-  var ALPHA = !REDUCE && !/iP(hone|ad|od)/.test(UA) && /Chrome|Chromium|Firefox|Edg\//.test(UA);
+  var REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
   }, { rootMargin: "200px 0px" }) : null;
-  function watch(v) { if (vio) vio.observe(v); else v.autoplay = true; }
+  function watch(v) { if (REDUCE) return; if (vio) vio.observe(v); else play(v); }
+  /* personajes en video dentro de una ventana en arco (como las de la Puerta del Reloj); MP4 funciona en iPhone y Android */
   function buildPals() {
     PALS.forEach(function (b) {
       var s = document.querySelector(b[0]); if (!s || s.querySelector(".nv-pal.p-" + b[1])) return;
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
-      var src = "assets/img/navidad/" + b[1], dim = ' width="' + b[3] + '" height="' + b[4] + '"';
-      if (b[5]) { f.className += " is-still"; f.innerHTML = '<img src="' + src + '-full.webp" alt=""' + dim + ' loading="lazy" decoding="async">'; }
-      else if (ALPHA) {
-        f.innerHTML = '<video muted loop playsinline preload="none" disablepictureinpicture' + dim + ' poster="' + src + '-0.webp"><source src="' + src + '.webm" type="video/webm"></video>';
-        watch(f.firstChild);
-      } else f.innerHTML = '<img src="' + src + '-0.webp" alt=""' + dim + ' loading="lazy" decoding="async">';
-      s.appendChild(f);
+      var src = "assets/img/navidad/" + b[1] + "-v";
+      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp"><source src="' + src + '.mp4" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
+      var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true;
+      s.appendChild(f); watch(v);
     });
   }
   /* ---------- postales en video: una por sección, con inclinación 3D, pausa y progreso ---------- */
