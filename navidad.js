@@ -525,7 +525,7 @@
   var Q = [], act = 0;
   function loaded(v) { return v._ld; }
   function startLoad(v) {
-    if (v._ld) return; v._ld = 1; act++; var done = false;
+    if (v._ld) return; pst(v); v._ld = 1; act++; var done = false;
     var so = v.querySelector("source"); if (so && v._src && !so.getAttribute("src")) so.setAttribute("src", v._src);
     function fin() { if (done) return; done = true; act--; pump(); }
     v.preload = "auto"; v.load();
@@ -562,17 +562,19 @@
   var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { var v = e.target._v; if (!v) return; v._on = e.isIntersecting; if (e.isIntersecting) { startLoad(v); play(v); fbKick(); } else v.pause(); });
   }, { rootMargin: "200px 0px", threshold: [0, .3] }) : null;
+  /* la imagen de portada del video se pide solo cuando el video se acerca (la página abre más rápido) */
+  function pst(v) { var d = v && v.getAttribute("data-poster"); if (d && !v.getAttribute("poster")) v.setAttribute("poster", d); }
   var near = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var v = e.target._v; if (v && e.isIntersecting) { startLoad(v); near.unobserve(e.target); } });
+    es.forEach(function (e) { var v = e.target._v; if (v && e.isIntersecting) { pst(v); startLoad(v); near.unobserve(e.target); } });
   }, { rootMargin: SMALL ? "600px 0px" : "1600px 0px" }) : null;
   var far = SMALL && "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var v = e.target._v; if (!v) return; if (e.isIntersecting) { if (near) near.observe(e.target); } else unload(v); });
+    es.forEach(function (e) { var v = e.target._v; if (!v) return; if (e.isIntersecting) { pst(v); if (near) near.observe(e.target); } else unload(v); });
   }, { rootMargin: "1400px 0px" }) : null;
   function watch(v) {
     if (REDUCE) return; vis.push(v);
     ["loadeddata", "canplay", "stalled", "suspend"].forEach(function (t) { v.addEventListener(t, function () { if (v._on !== false) play(v); }); });
     v.addEventListener("playing", function () { clearTimeout(v._wd); stopFb(v); });
-    if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); if (near) near.observe(v.parentNode); if (far) far.observe(v.parentNode); } else { v._on = true; startLoad(v); play(v); }
+    if (vio) { v.parentNode._v = v; vio.observe(v.parentNode); if (near) near.observe(v.parentNode); if (far) far.observe(v.parentNode); } else { v._on = true; pst(v); startLoad(v); play(v); }
   }
   afterLoad(function () { prefetchAll(); warmImages(); }, 700);
   /* solo se animan las zonas que se ven: lo demás queda en pausa (menos trabajo al hacer scroll rápido) */
@@ -595,7 +597,7 @@
       var f = document.createElement("figure"); f.className = "nv-pal nv-only p-" + b[1] + " " + (b[2] === "l" ? "pl" : "pr");
       f.setAttribute("aria-hidden", "true");
       var src = "assets/img/navidad/" + b[1] + "-v";
-      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="540" height="960" poster="' + src + '.webp?v=6"><source src="' + vsrc(src) + '" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
+      f.innerHTML = '<span class="nv-pal-win"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="540" height="960" data-poster="' + src + '.webp?v=6"><source src="' + vsrc(src) + '" type="video/mp4"></video></span><span class="nv-pal-sill"></span>';
       var v = f.querySelector("video"); v.muted = true; v.defaultMuted = true; v._sheet = { name: b[1] + "-v", reel: false };
       s.appendChild(f); watch(v);
     });
@@ -622,7 +624,7 @@
       var el = document.createElement("article"); el.className = "nv-reel " + (r.side === "r" ? "rv-r" : "rv-l");
       el.innerHTML =
         '<div class="nv-reel-media"><div class="nv-reel-frame">' +
-          '<video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="540" height="676" poster="' + src + '.webp?v=6" aria-label="' + r.alt + '"><source src="' + vsrc(src) + '" type="video/mp4"></video>' +
+          '<video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="540" height="676" data-poster="' + src + '.webp?v=6" aria-label="' + r.alt + '"><source src="' + vsrc(src) + '" type="video/mp4"></video>' +
           '<i class="nv-reel-glare" aria-hidden="true"></i><span class="nv-reel-tag" aria-hidden="true">Edición Navidad</span>' +
         '</div></div>' +
         '<div class="nv-reel-copy"><p class="nv-reel-k">' + r.k + '</p><h3 class="nv-reel-h">' + r.h + '</h3><p class="nv-reel-p">' + r.p + '</p>' +

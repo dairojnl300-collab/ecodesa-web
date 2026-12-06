@@ -369,7 +369,7 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
 html.nv-ioon :is(.nv-reel,.nv-pal,.nv-host,.nv-art,.foot,#nvHero):not(.nv-vis) *{animation-play-state:paused!important}
 @media (max-width:820px){
   .nv-tw2:nth-child(3n+1),.nv-tw2:nth-child(3n+2){animation:none;opacity:.7}
-  .nv-bulb:nth-child(2n),.nv-orn:nth-child(2n){animation:none}
+  .nv-wide .nv-bulb:nth-child(2n),.nv-wide .nv-orn:nth-child(2n){animation:none}
   .nv-sf,.nv-wide .nv-sf{filter:none!important}
 }
 
@@ -385,6 +385,10 @@ html.nv:not([data-theme=dark]) .foot a:hover{color:#ffe08a}
 html.nv:not([data-theme=dark]) .foot-c .foot-legal a,html.nv:not([data-theme=dark]) .foot-c .foot-legal .linkbtn{color:#fff6e6}
 /* móvil: solo cae la nieve y corren los videos; luces, destellos y adornos quedan quietos (scroll fluido) */
 @media (max-width:820px){
-  html.nv :is(.nv-only,.nv-wide,.nv-scene,.nv-swag,.nv-hang,.nv-pal,.nv-reel,.nv-btn,.nv-foot,.nv-art) :not(.nv-sf),
+  html.nv :is(.nv-only,.nv-wide,.nv-swag,.nv-hang,.nv-pal,.nv-reel,.nv-btn,.nv-foot):not(.nv-art):not(.nv-scene) :not(.nv-sf):not(.nv-art *):not(.nv-scene *),
   html.nv :is(.nv-hang,.nv-pal,.nv-reel){animation:none!important}
+}
+/* móvil: la escena de la Torre sí se anima (personajes, carroza, fuegos), con menos luces parpadeando */
+@media (max-width:820px){
+  html.nv .nv-art :is(.nv-bulb,.nv-orn,.nv-tw2,.nv-tw,.nv-shd,.nv-skirt,.nv-archg,.nv-lampg,.nv-glowc,.nv-refl,.nv-star,.nv-bell){animation:none}
 }
