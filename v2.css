@@ -1034,3 +1034,21 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 .adc-trust .exp-logos li{max-width:170px}
 .adc-trust .exp-logos img{background:#fff;border-radius:14px;padding:12px 18px;box-sizing:border-box}
 @media (max-width:640px){.adc-trust .exp-logos li{max-width:132px}}
+
+.adc-ba{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 12px;background:#14171a;color:#fff}
+.adc-ba[hidden]{display:none}
+.adc-ba-t{margin:0;text-align:center;font:800 clamp(17px,5.6cqw,22px)/1.1 var(--fh);letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.adc-ba-box{position:relative;width:100%;aspect-ratio:800/594;border-radius:14px;overflow:hidden;background:#0c0e10;box-shadow:0 10px 30px rgba(0,0,0,.5);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.adc-ba-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.adc-ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.adc-ba-tag{position:absolute;top:9px;padding:4px 9px;border-radius:999px;background:rgba(20,23,26,.78);color:#fff;font:800 10.5px/1 var(--fh);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.adc-ba-tag.l{left:9px}.adc-ba-tag.r{right:9px;background:#F28C1E;color:#1b1206}
+.adc-ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.6);pointer-events:none}
+.adc-ba-line i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#F28C1E;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.adc-ba-line i:before,.adc-ba-line i:after{content:"";position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}
+.adc-ba-line i:before{left:5px;border-right-color:#fff;border-left:0}
+.adc-ba-line i:after{right:5px;border-left-color:#fff;border-right:0}
+.adc-ba-box input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.adc-ba-box:focus-within{outline:2px solid #F28C1E;outline-offset:2px}
+.adc-ba-h{margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.72)}
+.adc-screen{container-type:inline-size}

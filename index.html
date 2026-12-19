@@ -50,7 +50,7 @@
   <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="preload" as="image" href="assets/v2/sec-restaurantes.webp" fetchpriority="high">
-  <link rel="stylesheet" href="v2.css?v=20261218k">
+  <link rel="stylesheet" href="v2.css?v=20261219a">
   <link rel="stylesheet" href="ethan-demo.css?v=17">
   <link rel="stylesheet" href="assistant.css?v=31">
   <link rel="stylesheet" href="fiestas.css?v=14">
@@ -771,7 +771,17 @@
               <div class="adc-screen">
                 <video class="adc-v" data-k="0" muted loop playsinline preload="none" poster="assets/caso-ad/portada.webp" src="assets/caso-ad/portada.mp4" aria-label="Portada animada y paso de página en 3D de un portafolio interactivo"></video>
                 <video class="adc-v" data-k="1" muted loop playsinline preload="none" poster="assets/caso-ad/capas.webp" src="assets/caso-ad/capas.mp4" aria-label="Corte animado que muestra las capas de un producto" hidden></video>
-                <video class="adc-v" data-k="2" muted loop playsinline preload="none" poster="assets/caso-ad/antes-despues.webp" src="assets/caso-ad/antes-despues.mp4" aria-label="Deslizador animado de antes y después" hidden></video>
+                <div class="adc-v adc-ba" data-k="2" role="group" aria-label="Comparador interactivo de antes y después" hidden>
+                  <p class="adc-ba-t">Antes y después</p>
+                  <div class="adc-ba-box" style="--p:50%">
+                    <img class="adc-ba-after" src="assets/caso-ad/ba-despues.webp" alt="Después: aislamiento nuevo y terminado" width="800" height="594" loading="lazy" decoding="async">
+                    <img class="adc-ba-before" src="assets/caso-ad/ba-antes.webp" alt="Antes: aislamiento deteriorado" width="800" height="594" loading="lazy" decoding="async">
+                    <span class="adc-ba-tag l" aria-hidden="true">Antes</span><span class="adc-ba-tag r" aria-hidden="true">Después</span>
+                    <span class="adc-ba-line" aria-hidden="true"><i></i></span>
+                    <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Deslizar para comparar antes y después">
+                  </div>
+                  <p class="adc-ba-h">Se mueve solo; arrastra para comparar</p>
+                </div>
                 <video class="adc-v" data-k="3" muted loop playsinline preload="none" poster="assets/caso-ad/proceso.webp" src="assets/caso-ad/proceso.mp4" aria-label="Proceso paso a paso animado" hidden></video>
               </div>
             </div>
@@ -929,6 +939,6 @@
   <script src="boveda-open.js?v=1" defer></script>
   <script src="boveda-sec.js?v=19" defer></script>
   <script src="consent.js?v=20261116a" defer></script>
-  <script src="caso-ad.js?v=1" defer></script>
+  <script src="caso-ad.js?v=2" defer></script>
 </body>
 </html>
