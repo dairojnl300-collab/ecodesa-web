@@ -939,9 +939,9 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 .exp-trust-h{margin:0;font:700 12px var(--fh);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);padding-right:34px;border-right:1px solid var(--line)}
 .exp-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:28px}
 .exp-logos li{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.exp-logos img{height:clamp(40px,4.2vw,54px);width:auto;display:block}
+.exp-logos{min-width:0;flex:1 1 auto}.exp-logos li{min-width:0;flex:1 1 100%;max-width:440px}.exp-logos img{width:100%;height:auto;display:block}
 .exp-logos span{font:600 11px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);opacity:.8}
-[data-theme=dark] .exp-logos img{background:#fff;border-radius:12px;padding:10px 16px;box-sizing:content-box}
+[data-theme=dark] .exp-logos img{background:#fff;border-radius:12px;padding:10px 16px;box-sizing:border-box}
 .exp-case{margin-top:26px;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(22px,3vw,40px);align-items:center;background:var(--card);border-radius:28px;padding:clamp(16px,2.4vw,30px);box-shadow:0 20px 50px rgba(15,36,22,.12);border:1px solid var(--line)}
 .exp-media,.exp-txt{min-width:0}
 .exp-media figure{margin:0;border-radius:18px;overflow:hidden;position:relative}
@@ -971,7 +971,7 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 .exp-note{margin-top:14px}
 @media (max-width:1100px){.exp-std ul{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.exp-case{grid-template-columns:1fr}}
-@media (max-width:640px){.exp-trust{flex-direction:column;align-items:flex-start}.exp-trust-h{border:0;padding:0}.exp-std ul{grid-template-columns:1fr 1fr}.exp-std li:last-child{grid-column:span 2}.exp-facts{grid-template-columns:1fr;gap:12px}.exp-facts li{display:flex;align-items:baseline;gap:12px}.exp-facts b{min-width:104px}.exp-facts span{font-size:14px}.exp-std .btn{width:100%;text-align:center}}
+@media (max-width:640px){.exp-trust{flex-direction:column;align-items:flex-start}.exp-trust-h{border:0;padding:0}.exp-logos{align-self:stretch;width:100%}.exp-std ul{grid-template-columns:1fr 1fr}.exp-std li:last-child{grid-column:span 2}.exp-facts{grid-template-columns:1fr;gap:12px}.exp-facts li{display:flex;align-items:baseline;gap:12px}.exp-facts b{min-width:104px}.exp-facts span{font-size:14px}.exp-std .btn{width:100%;text-align:center}}
 /* Experiencia: animaciones de fotos */
 .exp-media figure{transform:translateZ(0)}
 .exp-media figure:before{content:"";position:absolute;inset:0;z-index:2;background:var(--g);transform-origin:right;transform:scaleX(1);pointer-events:none}
