@@ -972,26 +972,24 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 @media (max-width:1100px){.exp-std ul{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.exp-case{grid-template-columns:1fr}}
 @media (max-width:640px){.exp-trust{flex-direction:column;align-items:flex-start}.exp-trust-h{border:0;padding:0}.exp-logos{align-self:stretch;width:100%}.exp-std ul{grid-template-columns:1fr 1fr}.exp-std li:last-child{grid-column:span 2}.exp-facts{grid-template-columns:1fr;gap:12px}.exp-facts li{display:flex;align-items:baseline;gap:12px}.exp-facts b{min-width:104px}.exp-facts span{font-size:14px}.exp-std .btn{width:100%;text-align:center}}
-/* Experiencia: animaciones de fotos */
-.exp-media figure{transform:translateZ(0)}
-.exp-media figure:before{content:"";position:absolute;inset:0;z-index:2;background:var(--g);transform-origin:right;transform:scaleX(1);pointer-events:none}
-.exp-case.is-in .exp-media figure:before{transform:scaleX(0);transition:transform 1s cubic-bezier(.77,0,.18,1)}
-.exp-case.is-in .exp-thumbs figure:nth-child(1):before{transition-delay:.25s}
-.exp-case.is-in .exp-thumbs figure:nth-child(2):before{transition-delay:.4s}
-.exp-case.is-in .exp-thumbs figure:nth-child(3):before{transition-delay:.55s}
-.exp-media img{transform:scale(1.18);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.exp-case.is-in .exp-media img{transform:scale(1)}
-.exp-case.is-in .exp-main img{animation:expKb 18s ease-in-out 1.6s infinite alternate}
-@keyframes expKb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-.exp-main figcaption{opacity:0;transform:translateY(16px);transition:opacity .8s .9s,transform .8s .9s cubic-bezier(.2,.7,.2,1)}
+/* Experiencia: animaciones de fotos (solo opacity/transform, sin capas de color) */
+.exp-media figure{background:var(--card);transform:translateZ(0)}
+.js .exp-media img{opacity:0;transform:scale(1.06);will-change:opacity,transform;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.6s cubic-bezier(.22,.61,.36,1)}
+.js .exp-case.is-in .exp-media img{opacity:1;transform:scale(1)}
+.js .exp-case.is-in .exp-thumbs figure:nth-child(1) img{transition-delay:.12s}
+.js .exp-case.is-in .exp-thumbs figure:nth-child(2) img{transition-delay:.24s}
+.js .exp-case.is-in .exp-thumbs figure:nth-child(3) img{transition-delay:.36s}
+@media (hover:hover) and (pointer:fine){.js .exp-case.is-in .exp-main img{animation:expKb 20s ease-in-out 1.8s infinite alternate}}
+@keyframes expKb{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.5%,-1%,0)}}
+.exp-main figcaption{opacity:0;transform:translateY(12px);transition:opacity .7s .35s,transform .7s .35s cubic-bezier(.22,.61,.36,1)}
 .exp-case.is-in .exp-main figcaption{opacity:1;transform:none}
 .exp-thumbs figure{cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .exp-thumbs figure:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,36,22,.25)}
-.exp-case.is-in .exp-thumbs figure:hover img{transform:scale(1.08)}
+.js .exp-case.is-in .exp-thumbs figure:hover img{transform:scale(1.08);transition-delay:0s}
 .exp-thumbs figure:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 .exp-thumbs figure:hover:after{transform:translateX(120%);transition:transform .9s ease}
 .exp-logos img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .exp-logos li:hover img{transform:scale(1.04)}
 .exp-std li{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,background .4s}
 .exp-std li:hover{transform:translateY(-4px);border-color:rgba(143,209,79,.6);background:rgba(255,255,255,.09)}
-@media (prefers-reduced-motion:reduce){.exp-media figure:before{display:none}.exp-media img,.exp-case.is-in .exp-main img{transform:none;animation:none;transition:none}.exp-main figcaption{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.js .exp-media img,.js .exp-case.is-in .exp-main img{opacity:1;transform:none;animation:none;transition:none}.exp-main figcaption{opacity:1;transform:none;transition:none}}
