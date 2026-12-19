@@ -2,17 +2,18 @@
    Temporada 1 de diciembre – 6 de enero. ?navidad=1 la fuerza, ?navidad=0 la apaga. Decoración aria-hidden y sin clics.
    Usa las fuentes autoalojadas de fiestas.css (Lilita One y Caveat Brush, SIL OFL 1.1). */
 :root{
-  --nv-r:#d4202c;--nv-dr:#8f0f1a;--nv-go:#f6c445;--nv-gl:#ffe08a;--nv-g:#1d8a46;--nv-dg:#0e5a2c;--nv-ink:#1c0d0a;--nv-cream:#fff6e6;
+  /* Paleta "Pino y champaña": verde pino (marca ECODESA), oro champaña y arándano como acento */
+  --nv-r:#a3172f;--nv-dr:#6d0f1f;--nv-go:#d6b26a;--nv-gl:#ecd7a4;--nv-g:#1f5c42;--nv-dg:#123a29;--nv-ink:#10201a;--nv-cream:#f8f2e4;
   --nv-fh:"Lilita One","Archivo",system-ui,sans-serif;--nv-fs:"Caveat Brush","Instrument Sans",cursive;
-  /* día: rojo navideño con copos (fondo de referencia) y atardecer azul en la plaza */
-  --nv-bg-top:#b3121f;--nv-bg-mid:#860b17;--nv-fg:#fff6e6;--nv-sub:#ffe3c4;--nv-card:#fff6e6;--nv-card-fg:#1c0d0a;--nv-card-b:#1c0d0a;--nv-shadow:#3a0508;
-  --nv-sky0:#1b2f7a;--nv-sky1:#1b2f7a;--nv-sky2:#3d3f9a;--nv-sky3:#f08a7c;--nv-far:#2c2f6e;--nv-farwin:#ffd36a;--nv-floor1:#c9a578;--nv-floor2:#9c7a52;
-  --nv-leaf:#2e8a3e;--nv-palm:#2e8a3e;--nv-win:#ffe7a8;--nv-tower-hole:#fff4dc;--nv-flake:#fff6e6;--nv-flake-g:#ffd56a
+  /* día: verde pino con copos y anochecer cálido en la plaza */
+  --nv-bg-top:#17402f;--nv-bg-mid:#0f2c21;--nv-fg:#f8f2e4;--nv-sub:#e3dcc8;--nv-card:#f8f2e4;--nv-card-fg:#10201a;--nv-card-b:#10201a;--nv-shadow:#07150f;
+  --nv-sky0:#0b2228;--nv-sky1:#0e2a2c;--nv-sky2:#173d3b;--nv-sky3:#c08a5c;--nv-far:#123030;--nv-farwin:#e8c47e;--nv-floor1:#c9a578;--nv-floor2:#9c7a52;
+  --nv-leaf:#2a7048;--nv-palm:#2a7048;--nv-win:#f3dba0;--nv-tower-hole:#fbf3de;--nv-flake:#f8f2e4;--nv-flake-g:#e4c47e
 }
 [data-theme=dark]{
-  --nv-bg-top:#3a0710;--nv-bg-mid:#1a0a1e;--nv-fg:#fff6e6;--nv-sub:#f3dcc0;--nv-card:#1f1220;--nv-card-fg:#fff6e6;--nv-card-b:rgba(246,196,69,.6);--nv-shadow:#000;
-  --nv-sky0:#070b24;--nv-sky1:#070b24;--nv-sky2:#121a48;--nv-sky3:#2c2257;--nv-far:#141838;--nv-farwin:#ffc83d;--nv-floor1:#5a4630;--nv-floor2:#2e2418;
-  --nv-leaf:#1d5e2c;--nv-palm:#1d5e2c;--nv-win:#ffd35e;--nv-tower-hole:#ffe08a
+  --nv-bg-top:#0e271d;--nv-bg-mid:#08170f;--nv-fg:#f8f2e4;--nv-sub:#d9d2bd;--nv-card:#10221a;--nv-card-fg:#f8f2e4;--nv-card-b:rgba(214,178,106,.55);--nv-shadow:#000;
+  --nv-sky0:#050e12;--nv-sky1:#071618;--nv-sky2:#0c2426;--nv-sky3:#173430;--nv-far:#0a1c1c;--nv-farwin:#e0b860;--nv-floor1:#5a4630;--nv-floor2:#2e2418;
+  --nv-leaf:#1d5236;--nv-palm:#1d5236;--nv-win:#e8c06a;--nv-tower-hole:#ecd7a4
 }
 
 .nv-only{display:none!important}
@@ -22,9 +23,9 @@ html.nv p.nv-pill{display:inline-flex!important}
 /* ---------- guirnaldas de pino con luces ---------- */
 .nv-swag{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:2}
 .nv-swag svg{display:block;width:100%;height:auto;overflow:visible}
-.nv-bulb{fill:var(--bc,#ffe08a);stroke:#1c0d0a;stroke-width:1;animation:nvBulb 1.4s ease-in-out infinite alternate}
+.nv-bulb{fill:var(--bc,#ecd7a4);stroke:#10201a;stroke-width:1;animation:nvBulb 1.4s ease-in-out infinite alternate}
 @keyframes nvBulb{from{opacity:.35}to{opacity:1}}
-[data-theme=dark] .nv-bulb{filter:drop-shadow(0 0 3px var(--bc,#ffe08a))}
+[data-theme=dark] .nv-bulb{filter:drop-shadow(0 0 3px var(--bc,#ecd7a4))}
 .nv-orn{animation:nvOrn 3.2s ease-in-out infinite alternate}
 @keyframes nvOrn{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 
@@ -52,24 +53,24 @@ html.nv p.nv-pill{display:inline-flex!important}
 
 /* ---------- botón de la edición (junto a día/noche) ---------- */
 .nv-btn{position:relative;z-index:3;display:inline-flex;align-items:center;gap:8px;height:44px;min-width:44px;padding:0 10px 0 7px;margin-right:8px;border-radius:999px;
-  border:2px solid var(--nv-go);background:rgba(212,32,44,.3);color:#fff;font:400 14px var(--nv-fh);letter-spacing:.03em;cursor:pointer;
+  border:2px solid var(--nv-go);background:rgba(163,23,47,.55);color:#fff;font:400 14px var(--nv-fh);letter-spacing:.03em;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}
 .nv-btn svg{width:30px;height:30px;flex:none;transform-origin:50% 6%;animation:nvOrn 2.6s ease-in-out infinite alternate}
 .nv-btn:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.nv-btn:hover{background:rgba(212,32,44,.5)}}
+@media (hover:hover) and (pointer:fine){.nv-btn:hover{background:rgba(163,23,47,.78)}}
 .nv-btn[aria-pressed="false"]{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
 .nv-btn[aria-pressed="false"] svg{filter:grayscale(.9);opacity:.75;animation:none}
 .nv-btn-t{display:none;white-space:nowrap}
 @media (min-width:1101px){.nv-btn-t{display:inline;padding-right:4px}}
 .nav.is-solid .nv-btn{color:#fff6e6;background:var(--nv-r);border-color:var(--nv-ink)}
-[data-theme=dark] .nav.is-solid .nv-btn{color:#fff6e6;background:rgba(212,32,44,.35);border-color:var(--nv-go)}
+[data-theme=dark] .nav.is-solid .nv-btn{color:#fff6e6;background:rgba(163,23,47,.5);border-color:var(--nv-go)}
 .nv-btn:focus-visible{outline:2px solid var(--nv-go);outline-offset:3px}
 @media (max-width:480px){.nv-btn::after{content:"";position:absolute;inset:-4px;border-radius:999px}.nv-btn{height:40px;min-width:40px;width:40px;padding:0;justify-content:center;margin-right:4px}.nv-btn svg{width:26px;height:26px}}
 
 /* ---------- sección ---------- */
 html.nv .nv-sec{position:relative;overflow:hidden;color:var(--nv-fg);isolation:isolate;
   padding-top:clamp(110px,10vw,140px);padding-bottom:clamp(300px,31vw,760px);
-  background:radial-gradient(900px 520px at 50% 18%,rgba(255,120,120,.28),transparent 70%),linear-gradient(180deg,var(--nv-bg-top) 0%,var(--nv-bg-mid) 46%,var(--nv-sky1) 78%)}
+  background:radial-gradient(900px 520px at 50% 18%,rgba(214,178,106,.18),transparent 70%),linear-gradient(180deg,var(--nv-bg-top) 0%,var(--nv-bg-mid) 46%,var(--nv-sky1) 78%)}
 /* copos de nieve como trama de fondo */
 .nv-sec::before,html.nv .lbg::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:#ffe9c2;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cg transform='translate(34 36)'%3E%3Cpath d='M0-14V14M-12-7 12 7M-12 7 12-7M0-9l-4-4M0-9l4-4M0 9l-4 4M0 9l4 4'/%3E%3C/g%3E%3Cg transform='translate(118 104) scale(.7)'%3E%3Cpath d='M0-14V14M-12-7 12 7M-12 7 12-7M0-9l-4-4M0-9l4-4M0 9l-4 4M0 9l4 4'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M120 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z M44 120l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z'/%3E%3C/svg%3E") 0 0/160px 160px;
@@ -154,7 +155,7 @@ html.nv .nv-sec{position:relative;overflow:hidden;color:var(--nv-fg);isolation:i
 .nv-lights circle{fill:#ffe9a6}
 .nv-tw2{animation:nvTw2 2.2s ease-in-out infinite}
 @keyframes nvTw2{0%,100%{opacity:.35}50%{opacity:1}}
-[data-theme=dark] .nv-lights{filter:drop-shadow(0 0 3px #ffd36a)}
+[data-theme=dark] .nv-lights{filter:drop-shadow(0 0 3px #e8c47e)}
 .nv-topstar{transform-origin:50% 50%}
 .nv-topstar polygon{transform-origin:50% 50%;animation:nvStar 2.4s ease-in-out infinite alternate}
 @keyframes nvStar{from{transform:scale(.92) rotate(-6deg)}to{transform:scale(1.08) rotate(6deg)}}
@@ -222,7 +223,7 @@ html.nv .nv-wide{display:block!important}
 html.nv .nv-wide .nv-tex{opacity:.14}
 html.nv .nv-wide .nv-glow-w{animation-play-state:paused}
 html.nv .nv-wide.nv-run .nv-glow-w{animation-play-state:running}
-.nv-wide .nv-sf.g{color:#d9a21c;opacity:.55}
+.nv-wide .nv-sf.g{color:#b8914a;opacity:.55}
 [data-theme=dark] .nv-wide .nv-sf{color:#fff6e6;opacity:.5}
 [data-theme=dark] .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.6}
 /* adorno que cuelga de la guirnalda */
@@ -251,9 +252,9 @@ html.nv .nv-wide.nv-run .nv-glow-w{animation-play-state:running}
 
 /* ===== paleta de la página en Navidad ===== */
 html.nv main .sec:not(.nv-sec) h2,html.nv main .sec:not(.nv-sec) h3{font-family:var(--nv-fh);font-weight:400;letter-spacing:.005em}
-html.nv:not([data-theme=dark]){--bg:#fff7ee;--card:#ffffff;--line:rgba(143,15,26,.14);--chip:rgba(255,255,255,.7);--gd:#0e5a2c;--ink:#1c0d0a;--ink2:#4a2320}
-html.nv[data-theme=dark]{--bg:#0f0a14;--card:#1c1220;--line:rgba(246,196,69,.16);--chip:rgba(246,196,69,.1);--gd:#f6c445;--ink:#fff1e2;--ink2:#e8d0c0;--dark:#150c18}
-html.nv:not([data-theme=dark]) .foot{background:#8f0f1a;color:#fff6e6}
+html.nv:not([data-theme=dark]){--bg:#fff7ee;--card:#ffffff;--line:rgba(143,15,26,.14);--chip:rgba(255,255,255,.7);--gd:#0e5a2c;--ink:#10201a;--ink2:#4a2320}
+html.nv[data-theme=dark]{--bg:#0f0a14;--card:#10221a;--line:rgba(214,178,106,.16);--chip:rgba(214,178,106,.1);--gd:#d6b26a;--ink:#fff1e2;--ink2:#e8d0c0;--dark:#150c18}
+html.nv:not([data-theme=dark]) .foot{background:#6d0f1f;color:#fff6e6}
 html.nv[data-theme=dark] .foot{background:#0a060d}
 html.nv:not([data-theme=dark]) .nav.is-solid{background:rgba(255,247,238,.94)}
 html.nv[data-theme=dark] .nav.is-solid{background:rgba(15,10,20,.94)}
@@ -267,20 +268,20 @@ html.nv .sec.tienda{padding-top:clamp(52px,7vw,76px)}
 /* ===== documentos (/datos, /cookies, /politica, /portafolio) ===== */
 html.nv .lbg{position:relative;isolation:isolate}
 html.nv .lbg::before{opacity:.08;background:var(--nv-r)}
-html.nv:not([data-theme=dark]) .lfoot{background:#8f0f1a;color:#fff6e6}
-html.nv:not([data-theme=dark]) .lfoot a,html.nv:not([data-theme=dark]) .lfoot .linkbtn{color:#ffe08a}
+html.nv:not([data-theme=dark]) .lfoot{background:#0f2c21;color:#fff6e6}
+html.nv:not([data-theme=dark]) .lfoot a,html.nv:not([data-theme=dark]) .lfoot .linkbtn{color:#ecd7a4}
 
 
-/* ===== rojo navideño en toda la página: marco rojo con nieve y contenido en panel ===== */
-html.nv{--nv-pg1:#b3131f;--nv-pg2:#8f0f1a}
-html.nv[data-theme=dark]{--nv-pg1:#4a0d17;--nv-pg2:#2a0810}
+/* ===== verde pino navideño en toda la página: marco rojo con nieve y contenido en panel ===== */
+html.nv{--nv-pg1:#17402f;--nv-pg2:#0f2c21}
+html.nv[data-theme=dark]{--nv-pg1:#0c2219;--nv-pg2:#07140e}
 html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec){
-  background:radial-gradient(900px 480px at 50% 0%,rgba(255,120,120,.22),transparent 70%),linear-gradient(180deg,var(--nv-pg1),var(--nv-pg2))!important;color:var(--ink)}
+  background:radial-gradient(900px 480px at 50% 0%,rgba(214,178,106,.14),transparent 70%),linear-gradient(180deg,var(--nv-pg1),var(--nv-pg2))!important;color:var(--ink)}
 html.nv main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec)>.wrap{
   position:relative;z-index:3;background:var(--bg);color:var(--ink);border:3px solid var(--nv-ink);border-radius:30px;
   box-shadow:6px 8px 0 rgba(0,0,0,.28);padding:clamp(26px,3.4vw,52px) clamp(18px,3vw,46px)}
-html.nv[data-theme=dark] main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec)>.wrap{background:#1c1220;border-color:var(--nv-go);box-shadow:6px 8px 0 rgba(0,0,0,.5)}
-html.nv:not([data-theme=dark]) main .contacto>.wrap{background:#fdeee0}
+html.nv[data-theme=dark] main .sec:not(.nv-sec):not(.es-sec):not(.fi-sec)>.wrap{background:#10221a;border-color:var(--nv-go);box-shadow:6px 8px 0 rgba(0,0,0,.5)}
+html.nv:not([data-theme=dark]) main .contacto>.wrap{background:#f6efe0}
 html.nv .nv-tex{background:#ffe9c2;opacity:.10}
 html.nv .nv-wide .nv-sf{color:#fff6e6;opacity:.5}
 html.nv .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.65}
@@ -293,17 +294,17 @@ html.nv .nv-wide .nv-sf.g{color:var(--nv-go);opacity:.65}
 .nv-pal{position:absolute;z-index:6;margin:0;pointer-events:none;top:clamp(22px,3vw,52px);width:clamp(132px,12vw,178px)}
 .nv-pal.pr{right:calc(max(0px,(100% - 1240px)/2) + clamp(10px,2.4vw,34px))}
 .nv-pal.pl{left:calc(max(0px,(100% - 1240px)/2) + clamp(10px,2.4vw,34px))}
-.nv-pal-win{display:block;padding:6px;border-radius:999px 999px 16px 16px;background:linear-gradient(150deg,#fff1c4,#d9a21c 40%,#ffe8a3 62%,#b9860f);
+.nv-pal-win{display:block;padding:6px;border-radius:999px 999px 16px 16px;background:linear-gradient(150deg,#fbf0d2,#b8914a 40%,#efdcaa 62%,#8f6d2e);
   box-shadow:0 16px 30px -10px rgba(0,0,0,.55),0 0 0 2px var(--nv-ink)}
-.nv-pal-win video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:999px 999px 11px 11px;background:#2a1b55}
-.nv-pal-sill{display:block;height:10px;margin:-3px -8px 0;border-radius:6px;background:linear-gradient(#d9a21c,#8a5f08);box-shadow:0 2px 0 var(--nv-ink)}
+.nv-pal-win video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:999px 999px 11px 11px;background:#0e2a2c}
+.nv-pal-sill{display:block;height:10px;margin:-3px -8px 0;border-radius:6px;background:linear-gradient(#b8914a,#6e5220);box-shadow:0 2px 0 var(--nv-ink)}
 .nv-pal.pr{transform:rotate(2deg)}.nv-pal.pl{transform:rotate(-2deg)}
 @media (max-width:640px){.nv-pal{top:6px;width:clamp(78px,21vw,100px)}.nv-pal.pr{right:6px}.nv-pal.pl{left:6px}.nv-pal-win{padding:4px}}
 /* ===== postales en video por sección ===== */
 .nv-reel{display:none}
 html.nv .nv-reel{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(24px,4vw,64px);position:relative;isolation:isolate;overflow:hidden;
   margin:clamp(28px,3.6vw,48px) 0 clamp(34px,4vw,56px);padding:clamp(22px,3vw,40px);border-radius:28px;color:#fff6e6;
-  background:radial-gradient(520px 320px at 85% 10%,rgba(246,196,69,.22),transparent 70%),radial-gradient(600px 420px at 10% 100%,rgba(212,32,44,.45),transparent 70%),linear-gradient(160deg,#1a2361 0%,#2a1b55 55%,#5a0f22 100%);
+  background:radial-gradient(520px 320px at 85% 10%,rgba(214,178,106,.22),transparent 70%),radial-gradient(600px 420px at 10% 100%,rgba(163,23,47,.4),transparent 70%),linear-gradient(160deg,#0e2a2c 0%,#123a2c 55%,#4a0f1c 100%);
   border:3px solid var(--nv-go);box-shadow:0 26px 60px -22px rgba(20,10,40,.55),inset 0 0 0 6px rgba(255,255,255,.04)}
 html.nv .nv-reel.rv-r{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
 .nv-reel.rv-r .nv-reel-media{order:2}
@@ -311,7 +312,7 @@ html.nv .nv-reel.rv-r{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
   -webkit-mask:radial-gradient(circle,#000 1.1px,transparent 1.5px) 0 0/34px 34px,radial-gradient(circle,#000 .8px,transparent 1.2px) 17px 17px/34px 34px;mask:radial-gradient(circle,#000 1.1px,transparent 1.5px) 0 0/34px 34px,radial-gradient(circle,#000 .8px,transparent 1.2px) 17px 17px/34px 34px}
 .nv-reel .nv-snow{z-index:0}
 .nv-reel-media{position:relative;z-index:1;perspective:900px;max-width:400px;width:100%;justify-self:center}
-.nv-reel-frame{position:relative;border-radius:20px;padding:8px;background:linear-gradient(145deg,#ffe8a3,#d9a21c 45%,#fff1c4 70%,#b9860f);
+.nv-reel-frame{position:relative;border-radius:20px;padding:8px;background:linear-gradient(145deg,#ffe8a3,#b8914a 45%,#fff1c4 70%,#8f6d2e);
   box-shadow:0 22px 40px -12px rgba(0,0,0,.6);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;
   transition:transform .6s cubic-bezier(.23,1,.32,1),box-shadow .4s}
 .nv-reel-frame.is-tilt{transition:transform .12s linear;box-shadow:0 34px 60px -16px rgba(0,0,0,.7)}
@@ -331,7 +332,7 @@ html.nv .nv-reel.rv-r{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
 .nv-reel-bar{position:absolute;left:20px;right:80px;bottom:44px;height:4px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden;transform:translateZ(30px)}
 .nv-reel-bar i{display:block;height:100%;background:var(--nv-go);transform-origin:0 50%;transform:scaleX(0)}
 .nv-reel-copy{position:relative;z-index:1}
-.nv-reel-k{margin:0 0 10px;font:400 clamp(20px,2vw,26px)/1.1 var(--nv-fs);color:var(--nv-gl,#ffe08a)}
+.nv-reel-k{margin:0 0 10px;font:400 clamp(20px,2vw,26px)/1.1 var(--nv-fs);color:var(--nv-gl,#ecd7a4)}
 html.nv .nv-reel .nv-reel-h{margin:0 0 14px;font:400 clamp(28px,3.2vw,46px)/1.05 var(--nv-fh);color:#fff6e6;letter-spacing:.005em}
 html.nv .nv-reel .nv-reel-h em{font-style:normal;color:var(--nv-go)}
 .nv-reel-p{margin:0 0 24px;max-width:46ch;font-size:clamp(16px,1.25vw,18px);line-height:1.55;color:rgba(255,246,230,.88)}
@@ -361,7 +362,7 @@ html.nv .contacto .nv-reel{grid-column:1/-1;margin-top:0}
 .nv-reel video,.nv-pal video{pointer-events:none}
 
 /* respaldo en canvas cuando el navegador no deja reproducir el video solo */
-.nv-fb{display:block;width:100%;height:auto;background:#2a1b55;pointer-events:none}
+.nv-fb{display:block;width:100%;height:auto;background:#0e2a2c;pointer-events:none}
 .nv-pal-win .nv-fb{aspect-ratio:9/16;border-radius:999px 999px 11px 11px}
 .nv-reel-frame .nv-fb{aspect-ratio:4/5;border-radius:14px;background:#1b2350}
 
@@ -376,7 +377,7 @@ html.nv-ioon :is(.nv-reel,.nv-pal,.nv-host,.nv-art,.foot,#nvHero):not(.nv-vis) *
 /* contraste: todo texto que cae sobre el marco rojo va en crema (no en tinta oscura) */
 html.nv:not([data-theme=dark]) .seals-note,html.nv:not([data-theme=dark]) .img-note,html.nv:not([data-theme=dark]) .campo figcaption,
 html.nv:not([data-theme=dark]) .foot,html.nv:not([data-theme=dark]) .foot a,html.nv:not([data-theme=dark]) .foot p,html.nv:not([data-theme=dark]) .foot li,html.nv:not([data-theme=dark]) .foot small,html.nv:not([data-theme=dark]) .foot span{color:#fff6e6}
-html.nv:not([data-theme=dark]) .foot a:hover{color:#ffe08a}
+html.nv:not([data-theme=dark]) .foot a:hover{color:#ecd7a4}
 /* móvil: sin textura enmascarada ni nieve en el marco rojo de cada sección (pintar eso al hacer scroll es lo más costoso) */
 @media (max-width:820px){
   html.nv .nv-wide .nv-tex,html.nv .nv-wide .nv-snow,html.nv .nv-wide .nv-glow-w{display:none!important}
