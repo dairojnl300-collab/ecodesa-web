@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 90 1320 680" role="img" aria-label="Logotipo de A&amp;D">
+<defs>
+<linearGradient id="a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7E848A"/><stop offset="1" stop-color="#E9EBED"/></linearGradient>
+<linearGradient id="d" x1="0" y1="1" x2="0.3" y2="0"><stop offset="0" stop-color="#7E848A"/><stop offset="1" stop-color="#E9EBED"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A00"/><stop offset="1" stop-color="#FF5500"/></linearGradient>
+</defs>
+<polygon fill="url(#a)" points="145,752 435,98 560,98 768,560 703,712 498,238 277,752"/>
+<polygon fill="#E84E0F" points="606,104 737,104 858,393 792,528"/>
+<polygon fill="url(#y)" points="1013,103 1140,103 850,755 727,755"/>
+<path fill="url(#d)" d="M1176,102 C1330,112 1438,260 1438,432 C1438,610 1300,755 1110,755 L888,755 L940,638 L1120,638 C1240,638 1330,545 1330,430 C1330,310 1240,220 1128,207 Z"/>
+</svg>

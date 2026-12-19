@@ -1025,6 +1025,12 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 .adc-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .adc-cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
 .adc-note{margin-top:20px}
+.adc-card p+p{margin-top:10px}
 @media (max-width:900px){.adc-grid{grid-template-columns:1fr}.adc-phone{width:min(78%,290px)}}
 @media (max-width:640px){.adc-cta .btn{flex:1 1 100%;text-align:center}.adc-tabs button{font-size:12.5px;padding:8px 12px}}
 [data-theme=dark] .adc-phone{box-shadow:0 28px 60px -22px rgba(0,0,0,.8),inset 0 0 0 2px rgba(255,255,255,.1)}
+
+.adc-trust{margin-top:34px}
+.adc-trust .exp-logos li{max-width:170px}
+.adc-trust .exp-logos img{background:#14171a;border-radius:14px;padding:12px 18px;box-sizing:border-box}
+@media (max-width:640px){.adc-trust .exp-logos li{max-width:132px}}
