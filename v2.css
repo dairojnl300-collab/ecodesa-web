@@ -1032,5 +1032,5 @@ html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 
 .adc-trust{margin-top:34px}
 .adc-trust .exp-logos li{max-width:170px}
-.adc-trust .exp-logos img{background:#14171a;border-radius:14px;padding:12px 18px;box-sizing:border-box}
+.adc-trust .exp-logos img{background:#fff;border-radius:14px;padding:12px 18px;box-sizing:border-box}
 @media (max-width:640px){.adc-trust .exp-logos li{max-width:132px}}
